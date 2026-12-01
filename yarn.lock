@@ -146,52 +146,52 @@
     "@babel/helper-string-parser" "^7.29.14"
     "@babel/helper-validator-identifier" "^7.29.7"
 
-"@better-auth/core@1.7.26":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/core/-/core-1.7.26.tgz#2ad10ce1485dd321d6dce42c4c29f14e4d01d479"
-  integrity sha512-k9tECegh1/MZmAQ9tD+4fjF2zYCzMcy0Xhu3nASp8bj48NrK1E0yV2BAeWnprMVRqh62ka07xc0MZuqmvlXNDQ==
+"@better-auth/core@1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/core/-/core-1.7.28.tgz#e655fa3125256f15d3c75f4b385bf62674046cfa"
+  integrity sha512-hg2RD1FWup0zAbdVG+LqOquho7LW166OzcQXFp05a/GKlLZyYzhSDussFd5Rlzh8sNnwWKeiSK5Wz3QEBzoWWA==
   dependencies:
     "@standard-schema/spec" "^1.1.0"
     zod "^4.5.4"
 
-"@better-auth/drizzle-adapter@1.7.26":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/drizzle-adapter/-/drizzle-adapter-1.7.26.tgz#f7f8dfcb394ff2658314ecee3ceacee583bdbcc8"
-  integrity sha512-3OOQPZkAFVo63jbjkQTVjM7SyNbKxmM5sb9BKflaJOT+ld6mxM6yItm5NMKNd1xn/wA4X/+kAmT/KjFL0mRW/Q==
+"@better-auth/drizzle-adapter@1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/drizzle-adapter/-/drizzle-adapter-1.7.28.tgz#3d5f9b5cbc99647673a79693332b0aa665bcaf78"
+  integrity sha512-L8Xw/3hDpXvEZwlPAOogpgFSQ8sPunGQM3BG6dFXWZkXRIXjp3ZJOITu2oS2oWkIRn7L/8V1FGJJY6pbqYmraQ==
 
-"@better-auth/kysely-adapter@1.7.26":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/kysely-adapter/-/kysely-adapter-1.7.26.tgz#89c5a48c662f50d367bc0da92e537075103f0932"
-  integrity sha512-8kImf5aRi5cFC3fYO7fqszSAUC5vU8ya7yHxuCovTJNz7ow4pItRshU319aEPBdgABRFU53kI0v+SE5NI8UJtQ==
+"@better-auth/kysely-adapter@1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/kysely-adapter/-/kysely-adapter-1.7.28.tgz#60844a1e0c94c3c56ecb334bcdcc698037741020"
+  integrity sha512-4YVzRfcGtyrFaltk0Nv9TnN6bba2KUxP6pSmw+lqt5KO6vnXSg1gpTGAgZwuMKhpvVLvnO7Eilc+CWXet2c3Gg==
 
-"@better-auth/memory-adapter@1.7.26":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/memory-adapter/-/memory-adapter-1.7.26.tgz#16db530b8e66aad423bc436e656591c853eb48ea"
-  integrity sha512-ttV2Q06uoJBJzp9J8zYwYwMY60jvlhziumyqUZ1gJKltvsOasbGfoGPYThypyydTVu8iApP9O4xI9jYXJ08syg==
+"@better-auth/memory-adapter@1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/memory-adapter/-/memory-adapter-1.7.28.tgz#875323b53ffbfa19e29ff8613356804993ab5ad2"
+  integrity sha512-LPGyUbkQDinwRq7bE42sVeNvy8Q4ynear6TZwkZF34OAheaTsfKZnvIVFMjUZkIJ+Japv9ziALD4x15OZtyoJA==
 
-"@better-auth/mongo-adapter@1.7.26", "@better-auth/mongo-adapter@^1.7.26":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/mongo-adapter/-/mongo-adapter-1.7.26.tgz#3c0bc25dcfae1dfec87b3d31f64bc8ec230303e3"
-  integrity sha512-mGVJ0UIL1hjrp5aCuv4hFinZhpB7vvpu1c/fSa40Ktk4GugXcXguVwHI4hiDqGCttslTz0LOa5gqT+BfzgdJWw==
+"@better-auth/mongo-adapter@1.7.28", "@better-auth/mongo-adapter@^1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/mongo-adapter/-/mongo-adapter-1.7.28.tgz#913db8806195d5a9d07215b962b914a0bc561b17"
+  integrity sha512-k1jaHxALobvohPHtt1qjhQKCAVtINVT88ae7b3ZPh7QSM+otuPDlh4MuNhT+RZ/4DNYa6UL30Fq6HhpetzaqqA==
 
-"@better-auth/passkey@^1.7.25":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/passkey/-/passkey-1.7.26.tgz#3a356e5b3d23ccb055566aac6ea59ff5612298d5"
-  integrity sha512-D3xoEewww2PzXODnXescOV1A/53xfLI5q0vHkELETuM/UT98GcAHgX/OG4YV5Km1DN28D1mhvZnx8+cKysV+Kg==
+"@better-auth/passkey@^1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/passkey/-/passkey-1.7.28.tgz#18e026e2b20f44522a3cb0e43a2c2b8cdc2b59f8"
+  integrity sha512-JUdZ4ZQ96cmOIJQ1pdkOJ9XN9kjfgATgCQPQkQDgohSYkUatNYBPOGZ002q5X3SldixoWqbr0dMUbMKg9x/HZw==
   dependencies:
     "@simplewebauthn/browser" "^13.3.0"
     "@simplewebauthn/server" "^13.3.2"
     zod "^4.5.4"
 
-"@better-auth/prisma-adapter@1.7.26":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/prisma-adapter/-/prisma-adapter-1.7.26.tgz#ab518adca0ad4a4b2ac0a409e94860bc45d29c96"
-  integrity sha512-rXc6dI6HBhD4uXh1gMJU0ScQjojt3wIS4+DziIm/j8ujoTBEG96hFVN0vFVIq/D7SnimXIsPu5rqJ7GYSDbDtw==
+"@better-auth/prisma-adapter@1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/prisma-adapter/-/prisma-adapter-1.7.28.tgz#7aa1ac51c94409f7f5cfce5a4e5605c2413bfcdc"
+  integrity sha512-30Q/+HMqwsFQ+HeLLUwZ01F52Dh6F65Syl4o88QoNDn1VN9CFDvhPl2lojHr2dREzQoRlov6VMZBE/PMrFoB+w==
 
-"@better-auth/telemetry@1.7.26":
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/@better-auth/telemetry/-/telemetry-1.7.26.tgz#99389db62d52a2ec7a0742759685c59046b41465"
-  integrity sha512-XSxQWg+guJ4X9KrcsdJCUPcXk/GaKxPNSXrhuDRhoWhk3ommioRB2Y6/to6ROy1fGP8JtXqRN4ZPiyKZnfy4Sw==
+"@better-auth/telemetry@1.7.28":
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/@better-auth/telemetry/-/telemetry-1.7.28.tgz#9e405947570b276ec2bbb4ef3e32ad561c5bf04c"
+  integrity sha512-a798mVvOqvUHEikjggFDLnxgm+1MJI7f03eslJc4zp/vElsNw9TC2gnT4Flg/BeLuemMe8liD5SRJmM3TaG9XQ==
 
 "@better-auth/utils@0.5.1", "@better-auth/utils@^0.5.0":
   version "0.5.1"
@@ -223,25 +223,43 @@
     hashery "^1.5.1"
     keyv "^5.6.0"
 
-"@eloqnt/config@^0.1.1", "@eloqnt/config@^0.1.2":
+"@eloqnt/config@^0.1.2", "@eloqnt/config@~0.1.2":
   version "0.1.2"
   resolved "https://registry.yarnpkg.com/@eloqnt/config/-/config-0.1.2.tgz#0523b403856dd1e66588e6741a403b1d0a3e7788"
   integrity sha512-0pdjiCFur3M1fxuoPIoLS/ElTNerOdmkjToiLi399ITOLE/HRvHxJ5OjuOPQqPIZcbYXr2+WAWu3dnXMjt/WZg==
 
-"@eloqnt/format-json@^0.1.0":
+"@eloqnt/extractor@~0.1.0":
+  version "0.1.0"
+  resolved "https://registry.yarnpkg.com/@eloqnt/extractor/-/extractor-0.1.0.tgz#11ff08896e9db4c02637379914392fb6a0938ebe"
+  integrity sha512-ZesGo0H7jCqGLvCE2e0vyUNhRPBnIRc3xuCtCMsrSXTc+DTtjhXfyF+BtCmDk2WVEgExL0e8Y3bJQygjmr3qdw==
+  dependencies:
+    "@eloqnt/messages" "~0.1.0"
+    "@swc/core" "~1.16.0"
+    next-intl-swc-plugin-extractor "4.15.1"
+
+"@eloqnt/format-json@~0.1.1":
   version "0.1.1"
   resolved "https://registry.yarnpkg.com/@eloqnt/format-json/-/format-json-0.1.1.tgz#84eb86ebbd1eba41680f6431e660cab2fa367611"
   integrity sha512-Pp8DZPMSWBZy8CydZ293LhXnopdiIVdKO0z//fWFA+Cq1CK9vk2DdoigEFxjWl4CqYfXrRQYPdaKEKTC/9e1CQ==
   dependencies:
     "@eloqnt/config" "^0.1.2"
 
-"@eloqnt/format-po@^0.1.1":
+"@eloqnt/format-po@~0.1.2":
   version "0.1.2"
   resolved "https://registry.yarnpkg.com/@eloqnt/format-po/-/format-po-0.1.2.tgz#2af472e2e863cf0024144735b59f93e83e523b9d"
   integrity sha512-bohkA1SmJ9rJQG+tNsY8gWrdSo+pJazdjI+dTW+Wt2eg+UuwejXuYOkZDVcWRBCt6MH1dhHo0UuDau0jUmu/+Q==
   dependencies:
     "@eloqnt/config" "^0.1.2"
     po-parser "^2.2.0"
+
+"@eloqnt/messages@~0.1.0":
+  version "0.1.0"
+  resolved "https://registry.yarnpkg.com/@eloqnt/messages/-/messages-0.1.0.tgz#5cae533dc583449b6ae91fb90d0d1ef6ca63a319"
+  integrity sha512-/YIr/bPaRCJmPGR5OrqVoado0j5ijcD7q95jZlkIzd0ipmEM4s+805c9PafoLUKCrudMEI4gqIUsZ24hZ0d2pQ==
+  dependencies:
+    "@eloqnt/config" "~0.1.2"
+    "@eloqnt/format-json" "~0.1.1"
+    "@eloqnt/format-po" "~0.1.2"
 
 "@emnapi/core@^1.11.3":
   version "1.11.3"
@@ -891,7 +909,7 @@
   resolved "https://registry.yarnpkg.com/@parcel/watcher-win32-x64/-/watcher-win32-x64-2.6.0.tgz#9bee199a2a4accd557b451ac2c1c793f305ae012"
   integrity sha512-cA+/pXV2YkfxlIcXOQ5fSWqAzzPyD78/x5qbK/I0vUkrlYHA8TIz+MXjAbGouguKVSI4bOmkTSJ1/poVSsgt+A==
 
-"@parcel/watcher@^2.4.1":
+"@parcel/watcher@^2.6.0":
   version "2.6.0"
   resolved "https://registry.yarnpkg.com/@parcel/watcher/-/watcher-2.6.0.tgz#99661f6220070b76a766aba6b7e313a087a1be4f"
   integrity sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==
@@ -1193,12 +1211,12 @@
   resolved "https://registry.yarnpkg.com/@schummar/icu-type-parser/-/icu-type-parser-1.21.5.tgz#75989085bbbf80ee325874a0137437bde77e9baf"
   integrity sha512-bXHSaW5jRTmke9Vd0h5P7BtWZG9Znqb8gSDxZnxaGSJnGwPLDPfS+3g0BKzeWqzgZPsIVZkM7m2tbo18cm5HBw==
 
-"@serwist/build@9.5.15":
-  version "9.5.15"
-  resolved "https://registry.yarnpkg.com/@serwist/build/-/build-9.5.15.tgz#40955bd50a7958321060cabcc3b3ecb91b7f1b0a"
-  integrity sha512-NnRRuYDKA5nwyM63g9TvwQqC+adPirQgzEviSmiXoVgs6fpRk4BfekUAuqGj5WLOvHhnYSJ8TnQyqByiEgKljQ==
+"@serwist/build@9.6.0":
+  version "9.6.0"
+  resolved "https://registry.yarnpkg.com/@serwist/build/-/build-9.6.0.tgz#eda73325834ed9940aec7a438e0cc791fd0f51d2"
+  integrity sha512-I+PTTYsR5JVH8VczXnPmIoRi24MXpg2ApKps4GCFg48vhcQ2n2TAvpQpiMrksf5f9AgvBzIjp8y5aYlkFEk27A==
   dependencies:
-    "@serwist/utils" "9.5.15"
+    "@serwist/utils" "9.6.0"
     common-tags "1.8.2"
     glob "~14.0.6"
     pretty-bytes "6.1.1"
@@ -1206,44 +1224,44 @@
     type-fest "5.10.0"
     zod "~4.6.7"
 
-"@serwist/next@^9.5.15":
-  version "9.5.15"
-  resolved "https://registry.yarnpkg.com/@serwist/next/-/next-9.5.15.tgz#273737770d9f7556ec1ef2657198d0aeaf59eb83"
-  integrity sha512-z5jUbIT4LdQl3OV3qeTXV9gVnOXTxPguOeLHOMeqferP0xrrZjcDL+gNn62tfMa7qT0WwGoqBx0JNHd3rxWQAg==
+"@serwist/next@^9.6.0":
+  version "9.6.0"
+  resolved "https://registry.yarnpkg.com/@serwist/next/-/next-9.6.0.tgz#8c115e38b44d71c51961af47ee017d9ca20bfab1"
+  integrity sha512-vBTKQCxD2KnV7vkG4+yQrJFTX0eIMRAjJ5GHyfwd46t4AGqwFKRN74LNmFpAPHxnZYLFfmzWG7gC+txG7X88WA==
   dependencies:
-    "@serwist/build" "9.5.15"
-    "@serwist/utils" "9.5.15"
-    "@serwist/webpack-plugin" "9.5.15"
-    "@serwist/window" "9.5.15"
+    "@serwist/build" "9.6.0"
+    "@serwist/utils" "9.6.0"
+    "@serwist/webpack-plugin" "9.6.0"
+    "@serwist/window" "9.6.0"
     browserslist "^4.29.3"
     glob "~14.0.6"
     kolorist "1.8.0"
     semver "7.8.5"
-    serwist "9.5.15"
+    serwist "9.6.0"
     zod "~4.6.7"
 
-"@serwist/utils@9.5.15":
-  version "9.5.15"
-  resolved "https://registry.yarnpkg.com/@serwist/utils/-/utils-9.5.15.tgz#7d6ab8ff17f2c4e3ec5638d76dfd7de1274495ff"
-  integrity sha512-JhSSoiAfADr1Sn+zc9pdWjPL9WBqNe/3A99nkLj3yJRioqhR/p5WQovc1gJiDpptzAEJzB4qfFOObT0tsGf8Yw==
+"@serwist/utils@9.6.0":
+  version "9.6.0"
+  resolved "https://registry.yarnpkg.com/@serwist/utils/-/utils-9.6.0.tgz#f55d54724f4930f08c1fbeca8bf30f2580c8fe78"
+  integrity sha512-e4HdJE4tEeaaBh2ODOLIvqvb1aep2CZxJloah4puLAgx7l4jMwJutdr6zk3RmWbP12mJKjPMsGC28nWxHUtRAw==
 
-"@serwist/webpack-plugin@9.5.15":
-  version "9.5.15"
-  resolved "https://registry.yarnpkg.com/@serwist/webpack-plugin/-/webpack-plugin-9.5.15.tgz#471caf7212637812b1addb016014e4bbcc64b65f"
-  integrity sha512-uKQKQFscbOAXnQwGsT5P6A5gQaxH7EbDN0/O8s/sGENU6fXKKdBok3t8yWXB8zzas2uuhvURfi/bx85NOQIZhw==
+"@serwist/webpack-plugin@9.6.0":
+  version "9.6.0"
+  resolved "https://registry.yarnpkg.com/@serwist/webpack-plugin/-/webpack-plugin-9.6.0.tgz#850f3a42bfe33085d33074675ba53dee8f7a572d"
+  integrity sha512-jtG23PLUOGmM58GklgmgChcDqapSFjHgnPqT/T+Lx3IE8j5mnrPJfJJJYFqHzkw3UMe/tx7VGtYimza7pxErVw==
   dependencies:
-    "@serwist/build" "9.5.15"
-    "@serwist/utils" "9.5.15"
+    "@serwist/build" "9.6.0"
+    "@serwist/utils" "9.6.0"
     pretty-bytes "6.1.1"
     zod "~4.6.7"
 
-"@serwist/window@9.5.15":
-  version "9.5.15"
-  resolved "https://registry.yarnpkg.com/@serwist/window/-/window-9.5.15.tgz#2732b7ecc7b2c6488552c841516cff9477dbd97d"
-  integrity sha512-OIfXK68StLcAP0eYxEQg5YtjhITdsijMsVmxuDyQL6+uIgXyY6eUAt2lvrKQcOIGbiX2Kma/nTYncWoLh0WjuA==
+"@serwist/window@9.6.0":
+  version "9.6.0"
+  resolved "https://registry.yarnpkg.com/@serwist/window/-/window-9.6.0.tgz#5352869920b346636600afa35b187f734b70d624"
+  integrity sha512-7PKU0fCHZaug+O7a3TiKokH39VqVJRMpEduHIwZKNGXHbls3udh23D0l/yXpbhFVIsz/e8L7sZ7DIwZfeD95Hg==
   dependencies:
     "@types/trusted-types" "2.0.7"
-    serwist "9.5.15"
+    serwist "9.6.0"
 
 "@simplewebauthn/browser@^13.3.0":
   version "13.3.0"
@@ -1798,21 +1816,20 @@
   dependencies:
     execa "5.1.1"
 
-"@vercel/functions@^3.11.3":
-  version "3.11.3"
-  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.11.3.tgz#2e85ec582ddd1fcf118e80721fd9d0bdec28f9b4"
-  integrity sha512-WOOYeJXbA1CeqQzCu9JLCJQnNdisrGpNgS3K5qSTyMPsXlfs4y47S3EiRCyDPYw6vajPoqQffbFI05zgjYIJcQ==
+"@vercel/functions@^3.12.0":
+  version "3.12.0"
+  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.12.0.tgz#5bc19a3a09518fbd96088327c79380c4a92e8cd9"
+  integrity sha512-nblcv/WNBBgiqPbD0bYywmPsQ8gYzfqDmuWFHnGSoD1kkO29C6AfTyQ5ZBpv0mpeaw9XK5dkfMvWAyw8TBogyA==
   dependencies:
-    "@vercel/oidc" "4.0.9"
+    "@vercel/oidc" "5.0.0"
 
-"@vercel/oidc@4.0.9":
-  version "4.0.9"
-  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-4.0.9.tgz#fdfc2c3d29c86df04bfb2349b9e5b104f0cf03ef"
-  integrity sha512-LBNEPlKHv3ZAhOX2Dcj1hrxdmqYrdzxukGltouKbyjU8IeJvAFSuOHn5X0ZWg0qG2huANcgrHAb03giWeUyubQ==
+"@vercel/oidc@5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.0.0.tgz#92425356cf6b6b4c7d644a8e59e021df9df86237"
+  integrity sha512-lDKpcgVemApinr+DfFd3LYUac9yarx+Q/I0yJpdSfTdYQMK/Qso7BBYIc1YIgo6czRnpBi3hZTGBrmOrm/A+Xg==
   dependencies:
     "@vercel/cli-config" "0.4.0"
     "@vercel/cli-exec" "1.0.1"
-    jose "^5.9.6"
 
 "@vitest/expect@3.2.7":
   version "3.2.7"
@@ -2042,18 +2059,18 @@ baseline-browser-mapping@^2.11.37, baseline-browser-mapping@^2.9.19:
   resolved "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.38.tgz#3f7be275be548fb58ebce2b15cd2d2533141e4b5"
   integrity sha512-rMgy5YW7x28SMfXHLlVZDBqlWzYZ0x2rVR/6FWrNBF0chjigARK1H6nM0hKA1Um3kPOlkQFVtjJs00d2N1ezuw==
 
-better-auth@^1.7.26:
-  version "1.7.26"
-  resolved "https://registry.yarnpkg.com/better-auth/-/better-auth-1.7.26.tgz#7b03c0109ba1e126889b9b15f8f458e2a7085c84"
-  integrity sha512-8TLA60CxEnhcmGceHIFlheonqrFFcVJ1Yfr3gOJEet3xyMfN6qAVN0N1GRcpe0g9KNzqhe1EM2smbk9DCylaAA==
+better-auth@^1.7.28:
+  version "1.7.28"
+  resolved "https://registry.yarnpkg.com/better-auth/-/better-auth-1.7.28.tgz#47d6c9d524421044e6e28fa35d6c43d0e13bd5dc"
+  integrity sha512-Ux3LBegiy6O8txablum7sGB4+6SXefOeEoiiHbs8Aj0bOmW6uPNgzLj8BTNZV1Ov10UmH7CFf0fvgqX9TUeIjQ==
   dependencies:
-    "@better-auth/core" "1.7.26"
-    "@better-auth/drizzle-adapter" "1.7.26"
-    "@better-auth/kysely-adapter" "1.7.26"
-    "@better-auth/memory-adapter" "1.7.26"
-    "@better-auth/mongo-adapter" "1.7.26"
-    "@better-auth/prisma-adapter" "1.7.26"
-    "@better-auth/telemetry" "1.7.26"
+    "@better-auth/core" "1.7.28"
+    "@better-auth/drizzle-adapter" "1.7.28"
+    "@better-auth/kysely-adapter" "1.7.28"
+    "@better-auth/memory-adapter" "1.7.28"
+    "@better-auth/mongo-adapter" "1.7.28"
+    "@better-auth/prisma-adapter" "1.7.28"
+    "@better-auth/telemetry" "1.7.28"
     "@better-auth/utils" "0.5.1"
     "@better-fetch/fetch" "1.3.3"
     "@noble/ciphers" "^2.2.0"
@@ -3040,10 +3057,10 @@ human-signals@^2.1.0:
   resolved "https://registry.yarnpkg.com/human-signals/-/human-signals-2.1.0.tgz#dc91fcba42e4d06e4abaed33b3e7a3c02f514ea0"
   integrity sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==
 
-icu-minify@^4.15.1:
-  version "4.15.2"
-  resolved "https://registry.yarnpkg.com/icu-minify/-/icu-minify-4.15.2.tgz#54d48d9041faa2b7206bba7dab4a4233a3e3c6f5"
-  integrity sha512-IsgBR7/1RBkYWUqP2wS+vE9BBBfH4HjNjDbSPF3uK2Jjlzlsd7R+loUhjEEUySU6tjGmUIuft7w3qp7PI0KkXA==
+icu-minify@^4.15.1, icu-minify@^4.15.3:
+  version "4.15.3"
+  resolved "https://registry.yarnpkg.com/icu-minify/-/icu-minify-4.15.3.tgz#65159878bcd4f114b3d04525fa63fcfe152473b7"
+  integrity sha512-sDQdvX7BG43XOCO+TyR7lGQYyvhltSWpQBXcKwipu7bRF/afr22S5pzjtcwPsSxFQl34tQzy1jEp8DcqPc4Qhg==
   dependencies:
     "@formatjs/icu-messageformat-parser" "^3.4.0"
 
@@ -3317,11 +3334,6 @@ jiti@^2.7.0:
   version "2.7.0"
   resolved "https://registry.yarnpkg.com/jiti/-/jiti-2.7.0.tgz#974228f2f4ca2bc21885a1797b45fea68e950c64"
   integrity sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==
-
-jose@^5.9.6:
-  version "5.10.0"
-  resolved "https://registry.yarnpkg.com/jose/-/jose-5.10.0.tgz#c37346a099d6467c401351a9a0c2161e0f52c4be"
-  integrity sha512-s+3Al/p9g32Iq+oqXxkW//7jk2Vig6FF1CFqzVXoTUXt2qz89YWbL+OwS17NFYEvxC35n0FKeGO2LGYSxeM2Gg==
 
 jose@^6.2.3:
   version "6.2.17"
@@ -3600,23 +3612,23 @@ mongodb-connection-string-url@^7.0.2:
     "@types/whatwg-url" "^13.0.0"
     whatwg-url "^15.0.1"
 
-mongodb@~7.8:
-  version "7.8.0"
-  resolved "https://registry.yarnpkg.com/mongodb/-/mongodb-7.8.0.tgz#d9f7a9d40caecbdaef9a34ed6806c39c4571615a"
-  integrity sha512-p2NKagbQ41+daACG/ZSvhTzeAo+DoEyWE9Cmpf/SyP3pTC43+X0mwKE/44PpKtCxp5wOxnXz+t2pXEZRSkt9Yg==
+mongodb@~7.9:
+  version "7.9.1"
+  resolved "https://registry.yarnpkg.com/mongodb/-/mongodb-7.9.1.tgz#ed40b18d292d6065d58adb9284407e5909830d20"
+  integrity sha512-OWtk/bcf8tx4Qe6lB8OsMksOwGGhC2FH+zl5UNwE+L7uz2VQDhCcnJThAvInEaBrEDaSsUWlMRbuFR4/TjF44w==
   dependencies:
     "@mongodb-js/saslprep" "^1.5.0"
     bson "^7.3.2"
     mongodb-connection-string-url "^7.0.2"
 
-mongoose@^9.12.2:
-  version "9.12.2"
-  resolved "https://registry.yarnpkg.com/mongoose/-/mongoose-9.12.2.tgz#3c943d08214de797d63e3cb5772cb24755dbe27d"
-  integrity sha512-SoWBAJGaC7UJ8SCmsVd34kDmiq/lvyeENVTHTjR1ez+vyfY/cu/K5/uCgIoXA6pYV5yMAHM72sWVe6XuYYEqeA==
+mongoose@^9.13.1:
+  version "9.13.1"
+  resolved "https://registry.yarnpkg.com/mongoose/-/mongoose-9.13.1.tgz#3ed07847c6c6d1cb7ccc90af7cbbbe1eb7bf566e"
+  integrity sha512-P2rNBaSgGIYDrAQtN/4xmsSMFy00UKhWED5pTuhpSzknopozrtdgRu9KFrZZmxpFX7Z4f2Jl5nFoo8iHVBzE/A==
   dependencies:
     "@standard-schema/spec" "^1.1.0"
     kareem "3.4.1"
-    mongodb "~7.8"
+    mongodb "~7.9"
     mpath "0.9.0"
     mquery "6.0.1"
     ms "2.1.3"
@@ -3669,18 +3681,20 @@ next-intl-swc-plugin-extractor@4.15.1:
   resolved "https://registry.yarnpkg.com/next-intl-swc-plugin-extractor/-/next-intl-swc-plugin-extractor-4.15.1.tgz#27d0bf64b687296675cf344431b4e838c41d26b1"
   integrity sha512-n+CrfyQ3obIpZoaHtlHvtTLg6EuFcmSC3c71Yv0Kh4/5zenBJ8WeYP/xAnsiwQjZcaK9zie0SHwWeIG+5OJaBw==
 
-next-intl@^4.15.1:
-  version "4.15.1"
-  resolved "https://registry.yarnpkg.com/next-intl/-/next-intl-4.15.1.tgz#c4eae18cdbf4e55cbc79983ddd12e192ede49f6e"
-  integrity sha512-b0KOLdd2pv+uWTma2Lv8OlSLCAqa2zasCx6ZXo2n/0/rAGWkzgRdQ0nD7sl0xtuDFRPNu8sNm+cWgJic16Sbmg==
+next-intl@^4.16.2:
+  version "4.16.2"
+  resolved "https://registry.yarnpkg.com/next-intl/-/next-intl-4.16.2.tgz#a8be3c0777e50dc3d7590723078485e1352b3b82"
+  integrity sha512-UEvQdkU9TV/hIbJy9DPnZ66g7nhyQhRtO3om99KuB66e0X1i3ijEwLo2w1eR4bLmQLL29Coa28ZSJbpN+NlHZA==
   dependencies:
-    "@eloqnt/config" "^0.1.1"
-    "@eloqnt/format-json" "^0.1.0"
-    "@eloqnt/format-po" "^0.1.1"
+    "@eloqnt/config" "~0.1.2"
+    "@eloqnt/extractor" "~0.1.0"
+    "@eloqnt/format-json" "~0.1.1"
+    "@eloqnt/format-po" "~0.1.2"
+    "@eloqnt/messages" "~0.1.0"
     "@formatjs/intl-localematcher" "^0.8.1"
-    "@parcel/watcher" "^2.4.1"
+    "@parcel/watcher" "^2.6.0"
     "@swc/core" "~1.16.0"
-    icu-minify "^4.15.1"
+    icu-minify "^4.15.3"
     negotiator "^1.0.0"
     next-intl-swc-plugin-extractor "4.15.1"
     use-intl "^4.15.1"
@@ -4042,10 +4056,10 @@ regexp.prototype.flags@^1.5.4:
     gopd "^1.2.0"
     set-function-name "^2.0.2"
 
-resend@^6.38.1:
-  version "6.38.1"
-  resolved "https://registry.yarnpkg.com/resend/-/resend-6.38.1.tgz#1b4c464855b8ef30413f2d75dc787469055dd7b7"
-  integrity sha512-166POyY8qTbxQQwYXQJ6hx7y1vnL51iB9WW76Xe1/bJsW03lCOWYW3eJW7nNlfvWM5ohI3WtUHnqO3rofiO8Lw==
+resend@^6.41.0:
+  version "6.41.0"
+  resolved "https://registry.yarnpkg.com/resend/-/resend-6.41.0.tgz#43cb21d1b25288ab91d39fde892c8645ccca1e88"
+  integrity sha512-9IjKh49JeICVsb3gd2YstwtBsfLHmWgmNh0uIRPJdT+qyGwyfbF/TiR8ce1w4ucPwh3iEeAUD29zjGr5tdJ0TQ==
   dependencies:
     postal-mime "2.7.6"
     standardwebhooks "1.1.1"
@@ -4172,12 +4186,12 @@ server-only@^0.0.1:
   resolved "https://registry.yarnpkg.com/server-only/-/server-only-0.0.1.tgz#0f366bb6afb618c37c9255a314535dc412cd1c9e"
   integrity sha512-qepMx2JxAa5jjfzxG79yPPq+8BuFToHd1hm7kI+Z4zAq1ftQiP7HcxMhDDItrbtwVeLg/cY2JnKnrcFkmiswNA==
 
-serwist@9.5.15, serwist@^9.5.15:
-  version "9.5.15"
-  resolved "https://registry.yarnpkg.com/serwist/-/serwist-9.5.15.tgz#9a99302e70b33a9a1fa9733b904b19ac287fc894"
-  integrity sha512-k//vx8zoecklv5d3KIIq1afVJOn91uhyj/k/9loEsAETHw/v3o3W7WdTnBrMGgJHZjC6OHPpOSgENprkROiFQw==
+serwist@9.6.0, serwist@^9.5.15:
+  version "9.6.0"
+  resolved "https://registry.yarnpkg.com/serwist/-/serwist-9.6.0.tgz#140e11a2134a7296a60ffc601b2d838355446dad"
+  integrity sha512-uCKap2fCpZ+y30dcO1b3Z9BpStPjFaehWgH32msBy0rOvjBuGzDbb9mydH/oasd+B9LcFuEaGGcdhlDhZPIoYA==
   dependencies:
-    "@serwist/utils" "9.5.15"
+    "@serwist/utils" "9.6.0"
     idb "8.0.3"
 
 set-cookie-parser@^3.1.2:

@@ -39,7 +39,7 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Audit dependencies
-        run: node scripts/audit.mjs
+        run: yarn audit --level high
 
   secret-scan:
     name: Secret detection

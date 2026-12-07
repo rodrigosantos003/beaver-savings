@@ -6,14 +6,16 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 import { DamEntry } from '@/lib/api/dam';
+import type { StoredPlan } from '@/lib/api/plans';
+import { usePlan } from '@/lib/hooks/usePlan';
 import { type Currency, DEFAULT_CURRENCY, isCurrency } from '@/shared/currency';
 import {
   DEFAULT_CHRISTMAS_MONTH,
   DEFAULT_HOLIDAY_MONTH,
-  calculateAnnualPlan,
   calculateTypicalMonth,
 } from '@/shared/savings/calculate';
 import { sanitizeExpenseItems, sumExpenses } from '@/shared/savings/expenses';
+import type { Period } from '@/shared/savings/period';
 import { suggestSavings } from '@/shared/savings/suggestions';
 import type { SavingsInput } from '@/shared/savings/types';
 
@@ -76,6 +78,10 @@ export type CalculatorProps = {
   savedInput?: SavingsInput | null;
   habits?: CalculatorHabits | null;
   damEntries: DamEntry[] | null;
+  currentPeriod: Period;
+  /** The stored plan for the current year, if one was simulated. */
+  plan?: StoredPlan | null;
+  planYears?: number[] | null;
 };
 
 export function Calculator({
@@ -84,6 +90,9 @@ export function Calculator({
   savedInput = null,
   habits = null,
   damEntries,
+  currentPeriod,
+  plan = null,
+  planYears = null,
 }: CalculatorProps) {
   const locale = useLocale();
   const t = useTranslations('unlock');
@@ -97,7 +106,7 @@ export function Calculator({
   const closeCoach = useCallback(() => setCoachOpen(false), []);
   const monthNames = useMemo(() => monthLabels(locale), [locale]);
   const month = useMemo(() => calculateTypicalMonth(input), [input]);
-  const plan = useMemo(() => (loggedIn ? calculateAnnualPlan(input) : null), [input, loggedIn]);
+  const planState = usePlan(loggedIn, currentPeriod.year, plan, planYears ?? []);
 
   usePersistInput(input, loggedIn);
 
@@ -114,9 +123,11 @@ export function Calculator({
   const calculator = (
     <div className="grid min-w-0 gap-8">
       <Results
+        input={input}
         month={month}
-        plan={plan}
         monthNames={monthNames}
+        currentPeriod={currentPeriod}
+        planState={loggedIn ? planState : null}
         subsidiesInTwelfths={input.subsidiesInTwelfths}
         userId={userId}
         currency={currency}
@@ -133,7 +144,12 @@ export function Calculator({
       </Results>
 
       {loggedIn ? (
-        <ExportBar input={input} monthNames={monthNames} currency={currency} />
+        <ExportBar
+          year={planState.year}
+          plan={planState.plan}
+          monthNames={monthNames}
+          currency={currency}
+        />
       ) : (
         <section className="flex flex-col items-start gap-4 rounded-xl border border-beaver-200 bg-beaver-50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="grid gap-1">

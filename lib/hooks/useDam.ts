@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import type { Period } from '@/shared/savings/period';
+
 import { type DamEntry, addDamEntry, listDam, removeDamEntry } from '../api/dam';
 
 export type { DamEntry };
@@ -48,15 +50,16 @@ export function useDam(userId?: string | null, initialEntries?: DamEntry[] | nul
   );
   const loading = !!userId && loadedFor !== userId;
 
+  /** All-time total: the dam is never split by year or month. */
   const total = useMemo(() => round2(entries.reduce((sum, e) => sum + e.amount, 0)), [entries]);
 
   const post = useCallback(
-    async (amount: number, errorKind: 'add' | 'withdraw'): Promise<boolean> => {
+    async (amount: number, period: Period, errorKind: 'add' | 'withdraw'): Promise<boolean> => {
       if (!userId || !Number.isFinite(amount) || amount === 0) return false;
       setAdding(true);
       setError(null);
       try {
-        const created = await addDamEntry(round2(amount));
+        const created = await addDamEntry(round2(amount), period);
         setLoaded((prev) => [created, ...prev]);
         return true;
       } catch {
@@ -70,16 +73,16 @@ export function useDam(userId?: string | null, initialEntries?: DamEntry[] | nul
   );
 
   const add = useCallback(
-    (amount: number): Promise<boolean> =>
-      amount > 0 ? post(amount, 'add') : Promise.resolve(false),
+    (amount: number, period: Period): Promise<boolean> =>
+      amount > 0 ? post(amount, period, 'add') : Promise.resolve(false),
     [post],
   );
 
   const withdraw = useCallback(
-    (amount: number): Promise<boolean> => {
+    (amount: number, period: Period): Promise<boolean> => {
       // Never take out more than is currently in the dam.
       const capped = round2(Math.min(amount, total));
-      return capped > 0 ? post(-capped, 'withdraw') : Promise.resolve(false);
+      return capped > 0 ? post(-capped, period, 'withdraw') : Promise.resolve(false);
     },
     [post, total],
   );

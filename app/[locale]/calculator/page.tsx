@@ -23,7 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CalculatorPage() {
   const t = await getTranslations('calculator');
-  const { user, savedInput, habits, damEntries } = await getCalculatorPageData();
+  const { user, currentPeriod, savedInput, habits, damEntries, plan, planYears } =
+    await getCalculatorPageData();
   const userId = user?.id;
 
   return (
@@ -46,6 +47,9 @@ export default async function CalculatorPage() {
             habits={habits}
             savedInput={savedInput}
             damEntries={damEntries}
+            currentPeriod={currentPeriod}
+            plan={plan}
+            planYears={planYears}
           />
         </div>
       </main>

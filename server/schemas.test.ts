@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
+import { latestPeriod } from '@/shared/savings/period';
+
 import { saveCalculatorInputSchema } from './calculator/calculator.schema';
 import { askCoachSchema, coachInsightsQuerySchema } from './coach/coach.schema';
 import { createDamEntrySchema } from './dam/dam.schema';
+import { planYearParamsSchema } from './plans/plans.schema';
+import { savingsEmailSchema } from './savings/savings-email.schema';
 
 const validInput = {
   netSalary: 1500,
@@ -57,13 +61,53 @@ describe('saveCalculatorInputSchema', () => {
 });
 
 describe('createDamEntrySchema', () => {
+  const period = { year: 2026, month: 3 };
+
   it('accepts amounts with up to 2 decimals', () => {
-    expect(createDamEntrySchema.parse({ amount: 12.34 })).toEqual({ amount: 12.34 });
+    expect(createDamEntrySchema.parse({ amount: 12.34, ...period })).toEqual({
+      amount: 12.34,
+      ...period,
+    });
   });
 
   it('rejects amounts above the cap or with too many decimals', () => {
-    expect(createDamEntrySchema.safeParse({ amount: 1_000_001 }).success).toBe(false);
-    expect(createDamEntrySchema.safeParse({ amount: 0.001 }).success).toBe(false);
+    expect(createDamEntrySchema.safeParse({ amount: 1_000_001, ...period }).success).toBe(false);
+    expect(createDamEntrySchema.safeParse({ amount: 0.001, ...period }).success).toBe(false);
+  });
+
+  it('requires a valid period', () => {
+    expect(createDamEntrySchema.safeParse({ amount: 10 }).success).toBe(false);
+    expect(createDamEntrySchema.safeParse({ amount: 10, year: 2026, month: 13 }).success).toBe(
+      false,
+    );
+    expect(createDamEntrySchema.safeParse({ amount: 10, year: 1999, month: 1 }).success).toBe(
+      false,
+    );
+  });
+
+  it('rejects future months', () => {
+    const { year, month } = latestPeriod();
+    const next = month === 12 ? { year: year + 1, month: 1 } : { year, month: month + 1 };
+    expect(createDamEntrySchema.safeParse({ amount: 10, year, month }).success).toBe(true);
+    expect(createDamEntrySchema.safeParse({ amount: 10, ...next }).success).toBe(false);
+  });
+});
+
+describe('plan schemas', () => {
+  it('accepts years up to next year', () => {
+    const { year } = latestPeriod();
+    expect(planYearParamsSchema.parse({ year: String(year) })).toEqual({ year });
+    expect(planYearParamsSchema.safeParse({ year: String(year + 1) }).success).toBe(true);
+    expect(planYearParamsSchema.safeParse({ year: String(year + 2) }).success).toBe(false);
+    expect(planYearParamsSchema.safeParse({ year: 'abc' }).success).toBe(false);
+  });
+});
+
+describe('savingsEmailSchema', () => {
+  it('defaults the locale and validates the currency', () => {
+    expect(savingsEmailSchema.parse({ year: 2026 })).toEqual({ year: 2026, locale: 'pt' });
+    expect(savingsEmailSchema.safeParse({ year: 2026, currency: 'XYZ' }).success).toBe(false);
+    expect(savingsEmailSchema.safeParse({}).success).toBe(false);
   });
 });
 

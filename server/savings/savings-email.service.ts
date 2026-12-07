@@ -3,39 +3,43 @@ import { randomUUID } from 'node:crypto';
 import 'server-only';
 
 import { escapeHtml, renderEmailLayout, sendEmail } from '@/server/lib/email';
-import { badGateway } from '@/server/lib/errors';
+import { badGateway, notFound } from '@/server/lib/errors';
 import { withRetry } from '@/server/lib/retry';
+import * as plans from '@/server/plans/plans.service';
 import { type Currency, DEFAULT_CURRENCY, isCurrency } from '@/shared/currency';
-import { calculateAnnualPlan, calculateTypicalMonth } from '@/shared/savings/calculate';
+import { calculateTypicalMonth } from '@/shared/savings/calculate';
 import type { AnnualPlan, MonthBreakdown } from '@/shared/savings/types';
 
-import type { SavingsEmailRequest } from './parse-email-request';
+import type { SavingsEmailRequest } from './savings-email.schema';
 
 /** Each try gets 2s (Resend usually answers in well under that); 3 tries in total. */
 const SEND_RETRY = { attempts: 3, timeoutMs: 2_000 };
 
 /** The session fields the email needs; `preferredCurrency` is a Better Auth additional field. */
 export type SavingsEmailUser = {
+  id: string;
   email: string;
   preferredCurrency?: unknown;
 };
 
 /**
- * Sends the plan to the signed-in user's own address only, so the endpoint can't be used to
- * mail third parties from our sender.
+ * Sends the stored plan for the requested year to the signed-in user's own address only, so the
+ * endpoint can't be used to mail third parties from our sender.
  */
 export async function send(
   user: SavingsEmailUser,
   request: SavingsEmailRequest,
 ): Promise<{ sent: true }> {
-  const month = calculateTypicalMonth(request.input);
-  const plan = calculateAnnualPlan(request.input);
+  const plan = await plans.find(user.id, request.year);
+  if (!plan) throw notFound('No plan for this year');
+
+  const month = calculateTypicalMonth(plan.input);
   const currency =
     request.currency ??
     (isCurrency(user.preferredCurrency) ? user.preferredCurrency : DEFAULT_CURRENCY);
   const message = {
     to: user.email,
-    subject: subject(request.locale),
+    subject: subject(request.locale, plan.year),
     text: formatSummary(request.locale, currency, month, plan),
     html: formatHtml(request.locale, currency, user.email, month, plan),
     // Same key on every try, so a timed-out attempt that did reach Resend is not sent twice.
@@ -52,15 +56,17 @@ export async function send(
   return { sent: true };
 }
 
-function subject(locale: SavingsEmailRequest['locale']): string {
-  return locale === 'en' ? 'Your Beaver Savings plan' : 'O teu plano Beaver Savings';
+function subject(locale: SavingsEmailRequest['locale'], year: number): string {
+  return locale === 'en'
+    ? `Your Beaver Savings plan for ${year}`
+    : `O teu plano Beaver Savings para ${year}`;
 }
 
 function formatSummary(
   locale: SavingsEmailRequest['locale'],
   currency: Currency,
   month: MonthBreakdown,
-  plan: AnnualPlan,
+  plan: AnnualPlan & { year: number },
 ): string {
   const labels = locale === 'en' ? englishLabels : portugueseLabels;
   const money = new Intl.NumberFormat(locale === 'en' ? 'en-GB' : 'pt-PT', {
@@ -83,7 +89,7 @@ function formatSummary(
     lines.push(labels.warning);
   }
 
-  lines.push('', labels.annualTitle);
+  lines.push('', `${labels.annualTitle} ${plan.year}`);
 
   for (const row of plan.months) {
     const name = monthName.format(new Date(2024, row.month - 1, 1));
@@ -102,7 +108,7 @@ function formatHtml(
   currency: Currency,
   to: string,
   month: MonthBreakdown,
-  plan: AnnualPlan,
+  plan: AnnualPlan & { year: number },
 ): string {
   const labels = locale === 'en' ? englishLabels : portugueseLabels;
   const tag = locale === 'en' ? 'en-GB' : 'pt-PT';
@@ -191,13 +197,13 @@ function formatHtml(
     sectionTitle(labels.monthTitle),
     summary,
     warning,
-    sectionTitle(labels.annualTitle),
+    sectionTitle(`${labels.annualTitle} ${plan.year}`),
     annual,
   ].join('');
 
   return renderEmailLayout({
     lang: locale === 'en' ? 'en' : 'pt',
-    title: subject(locale),
+    title: subject(locale, plan.year),
     preheader: labels.preheader,
     tagline: labels.tagline,
     content,

@@ -16,7 +16,7 @@ export async function exportData(userId: string) {
   if (!Types.ObjectId.isValid(userId)) throw notFound();
   const _id = new Types.ObjectId(userId);
 
-  const [user, sessions, accounts, passkeys, plans, damEntries] = await Promise.all([
+  const [user, sessions, accounts, passkeys, plans, annualPlans, damEntries] = await Promise.all([
     db.collection('users').findOne(
       { _id },
       {
@@ -78,8 +78,16 @@ export async function exportData(userId: string) {
       .sort({ createdAt: -1 })
       .toArray(),
     db
+      .collection('annual_plans')
+      .find(
+        { userId: _id },
+        { projection: { _id: 0, year: 1, input: 1, months: 1, totalSavings: 1, simulatedAt: 1 } },
+      )
+      .sort({ year: -1 })
+      .toArray(),
+    db
       .collection('dam_entries')
-      .find({ userId: _id }, { projection: { _id: 0, amount: 1, createdAt: 1 } })
+      .find({ userId: _id }, { projection: { _id: 0, amount: 1, year: 1, month: 1, createdAt: 1 } })
       .sort({ createdAt: -1 })
       .toArray(),
   ]);
@@ -94,6 +102,7 @@ export async function exportData(userId: string) {
     passkeys,
     sessions,
     savingsPlans: plans,
+    annualPlans,
     damDeposits: damEntries,
   };
 }

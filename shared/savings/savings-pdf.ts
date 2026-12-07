@@ -1,7 +1,7 @@
 import type { Currency } from '../currency';
 import { PAGE_HEIGHT, PAGE_WIDTH, type PdfFont, SimplePdf, wrapText } from '../pdf/simple-pdf';
 import { calculateAnnualPlan, calculateTypicalMonth } from './calculate';
-import type { SavingsInput } from './types';
+import type { AnnualPlan, SavingsInput } from './types';
 
 export type SavingsPdfLabels = {
   title: string;
@@ -22,6 +22,8 @@ export type SavingsPdfLabels = {
 
 export type SavingsPdfOptions = {
   input: SavingsInput;
+  /** A stored plan to print as-is; calculated from `input` when omitted. */
+  plan?: AnnualPlan;
   currency: Currency;
   locale: string;
   labels: SavingsPdfLabels;
@@ -48,6 +50,7 @@ const ROW_HEIGHT = 20;
 /** A one-page (two at most) A4 summary of the plan, mirroring the calculator's print layout. */
 export function buildSavingsPdf({
   input,
+  plan = calculateAnnualPlan(input),
   currency,
   locale,
   labels,
@@ -58,7 +61,6 @@ export function buildSavingsPdf({
   const money = new Intl.NumberFormat(intlLocale, { style: 'currency', currency });
   const format = (value: number) => money.format(value);
   const month = calculateTypicalMonth(input);
-  const plan = calculateAnnualPlan(input);
 
   const pdf = new SimplePdf();
   let y = MARGIN + 16;

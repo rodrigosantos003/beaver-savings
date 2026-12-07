@@ -24,6 +24,7 @@ const USER_DATA_COLLECTIONS = [
   'passkeys',
   'dam_entries',
   'calculator_snapshots',
+  'annual_plans',
 ];
 
 type CandidateUser = {

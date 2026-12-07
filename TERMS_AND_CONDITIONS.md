@@ -1,6 +1,6 @@
 # Terms and Conditions
 
-**Last updated: 19 November 2026**
+**Last updated: 7 December 2026**
 
 Welcome to Beaver Savings!
 
@@ -19,7 +19,8 @@ could grow over time.
 The service may include features such as:
 
 - Estimating monthly expenses and potential savings.
-- Creating annual savings projections.
+- Simulating an annual savings plan and tracking what you save each month
+  against it.
 - Setting savings goals based on a fixed amount or a percentage of income.
 - Exporting savings results as a PDF or emailing them to your own account
   address.

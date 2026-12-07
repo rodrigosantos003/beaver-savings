@@ -224,7 +224,6 @@
     "damAria": "A beaver dam representing {total} saved",
     "damNext": "Next log at {amount}",
     "damMax": "Your dam is complete!",
-    "damHistory": "History ({count})",
     "damMonthlyLabel": "Monthly savings",
     "applyLabel": "Amount to add (€)",
     "apply": "Apply saving",
@@ -237,7 +236,7 @@
     "terms": "Terms and Conditions",
     "deleteAccount": "Delete account",
     "suggested": "Suggested",
-    "applySuccess": "{amount} added to your dam.",
+    "applySuccess": "{amount} added to your dam for {period}.",
     "applyError": "We couldn't add to your savings dam. Please try again.",
     "applyInvalid": "Enter a valid amount.",
     "breakdownTitle": "Net income breakdown",
@@ -261,7 +260,34 @@
     "expenseRemove": "Remove expense",
     "expensesTotal": "Total",
     "expensesCancel": "Cancel",
-    "expensesSave": "Save"
+    "expensesSave": "Save",
+    "applyMonth": "Month",
+    "applyYear": "Year",
+    "yearTitle": "Your year",
+    "yearPrevious": "Previous year",
+    "yearNext": "Next year",
+    "annualTitleYear": "Annual plan {year}",
+    "planEmpty": "You haven't simulated a plan for {year} yet. The simulation uses the values in the form above and stays fixed until you simulate it again.",
+    "planSimulate": "Simulate {year} plan",
+    "planResimulate": "Re-simulate",
+    "planResimulateConfirm": "This replaces the plan for {year} with the values currently in the form. Continue?",
+    "planReplace": "Replace plan",
+    "planCancel": "Cancel",
+    "planSimulatedOn": "Simulated on {date}",
+    "planOutdated": "The form has changed since this plan was simulated. The plan only changes if you re-simulate it.",
+    "planLoadError": "We couldn't load the plan for this year. Please try again.",
+    "planSimulateError": "We couldn't simulate the plan. Please try again.",
+    "planSimulateSuccess": "Plan for {year} saved.",
+    "historyTitle": "Saved in {year}",
+    "historyHint": "What you added to or took out of your dam, by the month each amount belongs to.",
+    "historyPlanned": "Planned",
+    "historySaved": "Saved",
+    "historyDifference": "Difference",
+    "historyEntriesHeader": "Entries",
+    "historyEntries": "{count, plural, one {# entry} other {# entries}}",
+    "historyRecordedOn": "Recorded on {date}",
+    "historyTotal": "Year total",
+    "exportNoPlan": "Simulate the {year} plan to export or email it."
   },
   "unlock": {
     "title": "Unlock more features",
@@ -347,7 +373,7 @@
   },
   "PrivacyPolicy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: 24 November 2026",
+    "lastUpdated": "Last updated: 7 December 2026",
     "intro": {
       "p1": "In this Privacy Policy, “Beaver Savings”, “we”, “us” and “our” refer to the personal finance web application developed and operated by <strong>Rodrigo Santos</strong>.",
       "p2": "This Privacy Policy explains how we collect, use, store, and protect personal information when you use Beaver Savings."
@@ -394,9 +420,10 @@
           "i3": "Extra income",
           "i4": "Monthly expenses and, if you list them one by one, the name and amount of each expense",
           "i5": "Your savings goal, as a fixed amount or a percentage of income",
-          "i6": "The deposits you add to your savings dam, with the date of each one"
+          "i6": "The deposits and withdrawals you record in your savings dam, the month and year each one belongs to, and the date it was recorded",
+          "i7": "The annual plans you simulate: one per year, with the values you entered and the resulting monthly figures"
         },
-        "savingsP2": "This information is associated with your account so that Beaver Savings can provide its savings-related functionality. We keep up to your 100 most recent calculator plans, not only the latest one, so that the AI savings coach can summarise your saving habits. Older plans are deleted automatically.",
+        "savingsP2": "This information is associated with your account so that Beaver Savings can provide its savings-related functionality. We keep up to your 100 most recent calculator plans, not only the latest one, so that the AI savings coach can summarise your saving habits. Older plans are deleted automatically. Each annual plan is kept until you simulate that year again, which replaces it, or until your account is deleted.",
         "savingsP3": "Beaver Savings does not request or intentionally collect bank account numbers, payment card numbers, bank login credentials, or other banking credentials.",
         "sessionHeading": "Session and security information",
         "sessionP1": "When you authenticate with Beaver Savings, our authentication system creates session information that may include:",
@@ -459,7 +486,7 @@
         "p2": "When you use this feature:",
         "steps": {
           "i1": "The results are sent only to the email address of your Beaver Savings account. You cannot choose a different recipient.",
-          "i2": "The email contains the monthly summary and annual plan shown in the calculator, and states the address it was sent to.",
+          "i2": "The email contains the annual plan you simulated for the year you choose, with the monthly summary for that plan, and states the address it was sent to.",
           "i3": "Beaver Savings does not keep a copy of the email."
         },
         "p3": "Email delivery for this feature is handled by <strong>Resend</strong>.",
@@ -471,10 +498,10 @@
         "p1": "Beaver Savings includes an optional AI savings coach, <strong>Bucky</strong>, available to signed-in users. Bucky is powered by a large language model run by <strong>Scaleway</strong>, a French cloud provider, through its Generative APIs service hosted in the European Union.",
         "p2": "The coach only runs when you ask it to, for example when you request tips for your plan or type a question. Each time, Beaver Savings sends the following information to Scaleway so that the model can generate a response:",
         "list": {
-          "i1": "The savings plan you entered in the calculator, such as your income, subsidies, extra income, expenses (including the name and amount of each expense, if you list them one by one), savings goal, and savings method",
+          "i1": "The savings plan you entered in the calculator or, if you simulated one, your annual plan for the current year, such as your income, subsidies, extra income, expenses (including the name and amount of each expense, if you list them one by one), savings goal, and savings method",
           "i2": "Figures calculated from that plan, such as your typical month, projected annual savings, and suggested savings",
           "i3": "A summary of your saving habits based on your recent plans, such as median savings and median monthly expenses",
-          "i4": "The total amount saved in your dam and the number of deposits",
+          "i4": "The total amount saved in your dam and the number of deposits, and how much you have saved so far this year compared with your annual plan",
           "i5": "Your preferred currency and the language of the app",
           "i6": "The text of any question you type"
         },
@@ -613,7 +640,7 @@
   },
   "Terms": {
     "title": "Terms and Conditions",
-    "lastUpdated": "Last updated: 19 November 2026",
+    "lastUpdated": "Last updated: 7 December 2026",
     "intro": {
       "welcome": "Welcome to Beaver Savings!",
       "p1": "These Terms and Conditions explain how you can use Beaver Savings, a personal finance and savings planning web application operated by <strong>Rodrigo Santos</strong>.",
@@ -634,7 +661,7 @@
         "p2": "The service may include features such as:",
         "list": {
           "i1": "Estimating monthly expenses and potential savings.",
-          "i2": "Creating annual savings projections.",
+          "i2": "Simulating an annual savings plan and tracking what you save each month against it.",
           "i3": "Setting savings goals based on a fixed amount or a percentage of income.",
           "i4": "Exporting savings results as a PDF or emailing them to your own account address.",
           "i5": "Getting AI-generated savings tips and answers to your questions from Bucky, our AI savings coach."

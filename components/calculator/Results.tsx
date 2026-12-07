@@ -1,17 +1,21 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { useLocale, useTranslations } from 'next-intl';
 
+import type { PlanState } from '@/lib/hooks/usePlan';
 import type { Currency } from '@/shared/currency';
-import type { AnnualPlan, MonthBreakdown } from '@/shared/savings/types';
+import { isSameInput } from '@/shared/savings/compare';
+import { availableYears } from '@/shared/savings/history';
+import { type Period, isAfterPeriod } from '@/shared/savings/period';
+import type { MonthBreakdown, SavingsInput } from '@/shared/savings/types';
 
 import { DamEntry, useDam } from '../../lib/hooks/useDam';
-
-const planCell = 'px-4 py-2 print:px-1.5 print:py-1';
-const planMoney = `${planCell} whitespace-nowrap`;
+import { AnnualPlanTable } from './AnnualPlanTable';
+import { SavingsHistory } from './SavingsHistory';
+import { YearPicker } from './YearPicker';
 
 const SavingsDam = dynamic(() => import('./SavingsDam').then((m) => m.SavingsDam), {
   ssr: false,
@@ -21,32 +25,15 @@ const SavingsDam = dynamic(() => import('./SavingsDam').then((m) => m.SavingsDam
 type ResultsProps = {
   userId?: string | null;
   currency: Currency;
+  input: SavingsInput;
   month: MonthBreakdown;
-  plan: AnnualPlan | null;
   monthNames: string[];
   subsidiesInTwelfths: boolean;
+  currentPeriod: Period;
+  /** Only for signed-in users. */
+  planState: PlanState | null;
   children?: ReactNode;
   damEntries: DamEntry[] | null;
-};
-
-type MonthView = Omit<MonthBreakdown, 'savingsExceedsDisposable'> & {
-  savingsExceedsDisposable?: boolean;
-};
-
-type PlanRow = {
-  month: number;
-  net: number;
-  expenses: number;
-  savings: number;
-  remaining: number;
-  cumulative: number;
-};
-
-type View = {
-  month: MonthView;
-  rows: PlanRow[] | null;
-  totalSavings: number;
-  annualExceeds: boolean;
 };
 
 type Feedback = { kind: 'success' | 'error'; message: string };
@@ -54,10 +41,12 @@ type Feedback = { kind: 'success' | 'error'; message: string };
 export function Results({
   userId,
   currency,
+  input,
   month,
-  plan,
   monthNames,
   subsidiesInTwelfths,
+  currentPeriod,
+  planState,
   children,
   damEntries,
 }: ResultsProps) {
@@ -70,6 +59,17 @@ export function Results({
 
   const { entries, total, adding, add, withdraw, remove } = useDam(userId, damEntries);
   const [applyInput, setApplyInput] = useState<string | null>(null);
+  const [applyPeriod, setApplyPeriod] = useState<Period>(currentPeriod);
+
+  const planYears = planState?.planYears;
+  const years = useMemo(() => {
+    const list = availableYears(entries, planYears ?? [], currentPeriod.year);
+    // December is when next year's plan gets simulated.
+    return currentPeriod.month === 12 && !list.includes(currentPeriod.year + 1)
+      ? [currentPeriod.year + 1, ...list]
+      : list;
+  }, [entries, planYears, currentPeriod]);
+  const pastYears = years.filter((y) => y <= currentPeriod.year);
 
   useEffect(() => {
     if (!feedback) return;
@@ -77,14 +77,20 @@ export function Results({
     return () => clearTimeout(id);
   }, [feedback]);
 
-  async function applyAmount(amount: number): Promise<boolean> {
+  const isFuture = (period: Period) => isAfterPeriod(period, currentPeriod);
+  const periodLabel = ({ year, month: m }: Period) => `${monthNames[m - 1]} ${year}`;
+
+  async function applyAmount(amount: number, period: Period): Promise<boolean> {
     if (applying) return false;
     setApplying(true);
     try {
-      const ok = await add(amount);
+      const ok = await add(amount, period);
       setFeedback(
         ok
-          ? { kind: 'success', message: t('applySuccess', { amount: money(amount) }) }
+          ? {
+              kind: 'success',
+              message: t('applySuccess', { amount: money(amount), period: periodLabel(period) }),
+            }
           : { kind: 'error', message: t('applyError') },
       );
       return Boolean(ok);
@@ -96,22 +102,7 @@ export function Results({
     }
   }
 
-  const view: View = {
-    month,
-    rows:
-      plan?.months.map((r) => ({
-        month: r.month,
-        net: r.net,
-        expenses: r.expenses,
-        savings: r.savings,
-        remaining: r.remaining,
-        cumulative: r.cumulativeSavings,
-      })) ?? null,
-    totalSavings: plan?.totalSavings ?? 0,
-    annualExceeds: plan?.months.some((r) => r.savingsExceedsDisposable) ?? false,
-  };
-
-  const applyValue = applyInput ?? view.month.savings.toFixed(2);
+  const applyValue = applyInput ?? month.savings.toFixed(2);
 
   async function handleApply() {
     const amount = Number(applyValue.trim().replace(',', '.'));
@@ -119,7 +110,24 @@ export function Results({
       setFeedback({ kind: 'error', message: t('applyInvalid') });
       return;
     }
-    if (await applyAmount(amount)) setApplyInput(null);
+    if (await applyAmount(amount, applyPeriod)) setApplyInput(null);
+  }
+
+  function handleApplyYear(year: number) {
+    // Moving to the current year can leave a month that hasn't happened yet selected.
+    const next = { year, month: applyPeriod.month };
+    setApplyPeriod(isFuture(next) ? currentPeriod : next);
+  }
+
+  async function handleSimulate() {
+    if (!planState) return;
+    const year = planState.year;
+    const ok = await planState.simulate(input);
+    setFeedback(
+      ok
+        ? { kind: 'success', message: t('planSimulateSuccess', { year }) }
+        : { kind: 'error', message: t('planSimulateError') },
+    );
   }
 
   const dateFmt = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'pt-PT', {
@@ -127,6 +135,10 @@ export function Results({
     timeStyle: 'short',
     timeZone: 'Europe/Lisbon',
   });
+
+  const plan = planState?.plan ?? null;
+  const fieldClass =
+    'rounded-xl border border-stone-300 bg-white px-3 py-2 text-base text-stone-900';
 
   return (
     <div className="grid gap-6">
@@ -142,13 +154,13 @@ export function Results({
               {t(subsidiesInTwelfths ? 'monthHintTwelfths' : 'monthHint')}
             </p>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
-              <ResultItem label={t('net')} value={money(view.month.net)} />
-              <ResultItem label={t('expensesLabel')} value={money(view.month.expenses)} />
-              <ResultItem label={t('disposable')} value={money(view.month.disposable)} />
-              <ResultItem label={t('savings')} value={money(view.month.savings)} accent />
-              <ResultItem label={t('remaining')} value={money(view.month.remaining)} />
+              <ResultItem label={t('net')} value={money(month.net)} />
+              <ResultItem label={t('expensesLabel')} value={money(month.expenses)} />
+              <ResultItem label={t('disposable')} value={money(month.disposable)} />
+              <ResultItem label={t('savings')} value={money(month.savings)} accent />
+              <ResultItem label={t('remaining')} value={money(month.remaining)} />
             </dl>
-            {view.month.savingsExceedsDisposable ? (
+            {month.savingsExceedsDisposable ? (
               <p className="mt-4 rounded-xl bg-warning px-3 py-2 text-sm text-white">
                 {t('warning')}
               </p>
@@ -163,8 +175,42 @@ export function Results({
                     inputMode="decimal"
                     value={applyValue}
                     onChange={(e) => setApplyInput(e.target.value)}
-                    className="text-base w-32 rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-900"
+                    className={`w-32 ${fieldClass}`}
                   />
+                </label>
+                <label className="grid gap-1 text-sm text-stone-600">
+                  {t('applyMonth')}
+                  <select
+                    value={applyPeriod.month}
+                    onChange={(e) =>
+                      setApplyPeriod({ year: applyPeriod.year, month: Number(e.target.value) })
+                    }
+                    className={fieldClass}
+                  >
+                    {monthNames.map((name, index) => (
+                      <option
+                        key={name}
+                        value={index + 1}
+                        disabled={isFuture({ year: applyPeriod.year, month: index + 1 })}
+                      >
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="grid gap-1 text-sm text-stone-600">
+                  {t('applyYear')}
+                  <select
+                    value={applyPeriod.year}
+                    onChange={(e) => handleApplyYear(Number(e.target.value))}
+                    className={fieldClass}
+                  >
+                    {pastYears.map((y) => (
+                      <option key={y} value={y}>
+                        {y}
+                      </option>
+                    ))}
+                  </select>
                 </label>
                 <button
                   type="button"
@@ -179,10 +225,10 @@ export function Results({
 
             {userId && (
               <FinancialBreakdown
-                net={view.month.net}
-                expenses={view.month.expenses}
-                savings={view.month.savings}
-                remaining={view.month.remaining}
+                net={month.net}
+                expenses={month.expenses}
+                savings={month.savings}
+                remaining={month.remaining}
                 money={money}
                 title={t('breakdownTitle')}
                 labels={{
@@ -197,93 +243,48 @@ export function Results({
         </div>
       </div>
 
-      {/* Savings dam, full width between this month and the year */}
+      {/* Savings dam, full width: always the all-time total */}
       {userId ? (
         <SavingsDam
           total={total}
-          entries={entries}
-          onRemove={remove}
-          onWithdraw={withdraw}
+          onWithdraw={(amount) => withdraw(amount, currentPeriod)}
           busy={adding}
           money={money}
-          dateFmt={dateFmt}
         />
       ) : null}
 
-      {/* Annual plan, full width */}
-      {view.rows ? (
-        <section className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm print:overflow-visible">
-          <div className="p-6 pb-2 print:px-3 print:pt-3">
-            <h2 className="text-lg font-semibold text-stone-900">{t('annualTitle')}</h2>
-            <p className="mt-1 text-sm text-stone-600">
-              {t(subsidiesInTwelfths ? 'annualHintTwelfths' : 'annualHint')}
-            </p>
-            {view.annualExceeds ? (
-              <p className="mt-3 rounded-xl bg-warning px-3 py-2 text-sm text-white">
-                {t('warning')}
-              </p>
-            ) : null}
+      {/* Stored plan and what was actually saved, for the selected year */}
+      {userId && planState ? (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+            <h2 className="text-xl font-semibold text-stone-900">{t('yearTitle')}</h2>
+            <YearPicker year={planState.year} years={years} onChange={planState.selectYear} />
           </div>
-          <div className="relative overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-160 text-left text-sm print:min-w-0 print:table-fixed print:text-xs">
-              <thead className="border-y border-stone-200 bg-stone-50 text-stone-500">
-                <tr>
-                  <th className={`${planCell} font-medium print:w-[16%]`}>{t('month')}</th>
-                  <th className={`${planCell} font-medium`}>{t('net')}</th>
-                  <th className={`${planCell} font-medium`}>{t('expensesLabel')}</th>
-                  <th className={`${planCell} font-medium`}>{t('savings')}</th>
-                  <th className={`${planCell} font-medium`}>{t('remaining')}</th>
-                  <th className={`${planCell} font-medium`}>{t('cumulative')}</th>
-                  {userId ? (
-                    <th className={`${planCell} print:hidden`}>
-                      <span className="sr-only">{t('apply')}</span>
-                    </th>
-                  ) : null}
-                </tr>
-              </thead>
-              <tbody>
-                {view.rows.map((row) => (
-                  <tr key={row.month} className="border-b border-stone-100">
-                    <th className={`${planCell} font-medium text-stone-800`}>
-                      {monthNames[row.month - 1]}
-                    </th>
-                    <td className={planMoney}>{money(row.net)}</td>
-                    <td className={planMoney}>{money(row.expenses)}</td>
-                    <td className={`${planMoney} font-medium text-secondary`}>
-                      {money(row.savings)}
-                    </td>
-                    <td className={planMoney}>{money(row.remaining)}</td>
-                    <td className={planMoney}>{money(row.cumulative)}</td>
-                    {userId ? (
-                      <td className={`${planCell} print:hidden`}>
-                        <button
-                          type="button"
-                          onClick={() => void applyAmount(row.savings)}
-                          disabled={applying}
-                          className="rounded-lg border border-stone-300 px-2 py-1 text-xs hover:bg-stone-50 disabled:opacity-60"
-                        >
-                          {t('apply')}
-                        </button>
-                      </td>
-                    ) : null}
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="bg-beaver-50 font-semibold text-stone-900">
-                  <th className="px-4 py-3 text-left whitespace-nowrap print:px-1.5 print:py-2">
-                    {t('total')}
-                  </th>
-                  <td colSpan={4} />
-                  <td className="px-4 py-3 whitespace-nowrap print:px-1.5 print:py-2">
-                    {money(view.totalSavings)}
-                  </td>
-                  {userId ? <td className="print:hidden" /> : null}
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        </section>
+          <AnnualPlanTable
+            year={planState.year}
+            plan={plan}
+            loading={planState.loading}
+            loadError={planState.loadError}
+            simulating={planState.simulating}
+            outdated={!!plan && !isSameInput(plan.input, input)}
+            onSimulate={() => void handleSimulate()}
+            onApply={(m, amount) => void applyAmount(amount, { year: planState.year, month: m })}
+            canApply={(m) => !isFuture({ year: planState.year, month: m })}
+            applying={applying}
+            monthNames={monthNames}
+            money={money}
+            dateFmt={dateFmt}
+          />
+          <SavingsHistory
+            year={planState.year}
+            entries={entries}
+            planMonths={plan?.months ?? null}
+            onRemove={remove}
+            monthNames={monthNames}
+            money={money}
+            dateFmt={dateFmt}
+          />
+        </>
       ) : null}
 
       <div aria-live="polite" role="status" className="print:hidden">

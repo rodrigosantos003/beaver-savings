@@ -76,7 +76,7 @@ export function buildInactivityWarningEmail({ email, name, deleteAfter }: Inacti
     tagline: 'Poupe passo a passo. · Save bit by bit.',
     content: `${section(pt)}${button}<hr style="border:none;border-top:1px solid #e7ecdf;margin:0 0 24px;" />${section(en)}`,
     footerNote: `Este email foi enviado para ${email}. · This email was sent to ${email}.`,
-    websiteLabel: 'beaver-savings.vercel.app',
+    websiteLabel: new URL(APP_URL).host,
   });
 
   return { subject, text, html };

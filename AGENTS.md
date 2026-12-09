@@ -29,3 +29,7 @@ If a change processes personal data differently, update all Privacy Policy files
 
 If a change affects user obligations, features, pricing, account lifecycle or other service terms, update all Terms and Conditions files together:
 - TERMS_AND_CONDITIONS.md, app/[locale]/terms-and-conditions/page.tsx, languages/en.json and languages/pt.json
+
+## Git
+
+Commits should always be authored by the current user. Never sign yourself as a co-author.

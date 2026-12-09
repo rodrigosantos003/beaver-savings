@@ -6,6 +6,9 @@ import { getModel } from '@/server/db/connection';
 export interface DamEntry {
   userId: Types.ObjectId;
   amount: number;
+  /** Missing on entries created before savings were dated; derive them from `createdAt`. */
+  year?: number;
+  month?: number;
   createdAt: Date;
 }
 
@@ -13,6 +16,8 @@ const DamEntrySchema = new Schema<DamEntry>(
   {
     userId: { type: Schema.Types.ObjectId, required: true },
     amount: { type: Number, required: true },
+    year: { type: Number },
+    month: { type: Number, min: 1, max: 12 },
   },
   {
     collection: 'dam_entries',
@@ -21,6 +26,7 @@ const DamEntrySchema = new Schema<DamEntry>(
 );
 
 DamEntrySchema.index({ userId: 1, createdAt: -1 }, { name: 'by_userId_createdAt' });
+DamEntrySchema.index({ userId: 1, year: 1, month: 1 }, { name: 'by_userId_period' });
 
 export type DamEntryDocument = DamEntry & { _id: Types.ObjectId };
 

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** November 24, 2026
+**Last updated:** December 7, 2026
 
 Beaver Savings ("Beaver Savings", "we", "us", or "our") is a personal finance
 web application developed and operated by **Rodrigo Santos**.
@@ -64,12 +64,17 @@ When you use Beaver Savings, you may provide financial information such as:
 - Monthly expenses and, if you list them one by one, the name and amount of each
   expense
 - Your savings goal, as a fixed amount or a percentage of income
-- The deposits you add to your savings dam, with the date of each one
+- The deposits and withdrawals you record in your savings dam, the month and
+  year each one belongs to, and the date it was recorded
+- The annual plans you simulate: one per year, with the values you entered and
+  the resulting monthly figures
 
 This information is associated with your account so that Beaver Savings can
 provide its savings-related functionality. We keep up to your 100 most recent
 calculator plans, not only the latest one, so that the AI savings coach can
-summarize your saving habits. Older plans are deleted automatically.
+summarize your saving habits. Older plans are deleted automatically. Each annual
+plan is kept until you simulate that year again, which replaces it, or until
+your account is deleted.
 
 Beaver Savings does not request or intentionally collect bank account numbers,
 payment card numbers, bank login credentials, or other banking credentials.
@@ -192,8 +197,9 @@ When you use this feature:
 
 1. The results are sent only to the email address of your Beaver Savings
    account. You cannot choose a different recipient.
-2. The email contains the monthly summary and annual plan shown in the
-   calculator, and states the address it was sent to.
+2. The email contains the annual plan you simulated for the year you choose,
+   with the monthly summary for that plan, and states the address it was sent
+   to.
 3. Beaver Savings does not keep a copy of the email.
 
 Email delivery for this feature is handled by **Resend**.
@@ -216,14 +222,16 @@ The coach only runs when you ask it to, for example when you request tips for
 your plan or type a question. Each time, Beaver Savings sends the following
 information to Scaleway so that the model can generate a response:
 
-- The savings plan you entered in the calculator, such as your income,
-  subsidies, extra income, expenses (including the name and amount of each
-  expense, if you list them one by one), savings goal, and savings method
+- The savings plan you entered in the calculator or, if you simulated one, your
+  annual plan for the current year, such as your income, subsidies, extra
+  income, expenses (including the name and amount of each expense, if you list
+  them one by one), savings goal, and savings method
 - Figures calculated from that plan, such as your typical month, projected
   annual savings, and suggested savings
 - A summary of your saving habits based on your recent plans, such as median
   savings and median monthly expenses
-- The total amount saved in your dam and the number of deposits
+- The total amount saved in your dam and the number of deposits, and how much
+  you have saved so far this year compared with your annual plan
 - Your preferred currency and the language of the app
 - The text of any question you type
 

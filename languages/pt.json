@@ -54,7 +54,13 @@
     "backToHome": "Voltar ao início",
     "back": "Voltar",
     "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "dashboard": "Painel",
+    "dam": "Barragem",
+    "plan": "Ano",
+    "account": "Conta",
+    "accountMenu": "Menu da conta",
+    "language": "Idioma"
   },
   "hero": {
     "badge": "Calculadora de poupança para Portugal",
@@ -226,7 +232,6 @@
     "damAria": "Uma barragem de castor que representa {total} poupados",
     "damNext": "Próximo tronco aos {amount}",
     "damMax": "A tua barragem está completa!",
-    "damHistory": "Histórico ({count})",
     "damMonthlyLabel": "Poupança mensal",
     "applyLabel": "Valor a aplicar (€)",
     "apply": "Aplicar poupança",
@@ -239,7 +244,7 @@
     "terms": "Termos e Condições",
     "deleteAccount": "Eliminar conta",
     "suggested": "Sugerido",
-    "applySuccess": "{amount} adicionado à tua barragem.",
+    "applySuccess": "{amount} adicionado à tua barragem em {period}.",
     "applyError": "Não foi possível adicionar o montante à tua barragem de poupanças.",
     "applyInvalid": "Introduz um valor válido.",
     "breakdownTitle": "Distribuição do rendimento líquido",
@@ -263,7 +268,34 @@
     "expenseRemove": "Remover despesa",
     "expensesTotal": "Total",
     "expensesCancel": "Cancelar",
-    "expensesSave": "Guardar"
+    "expensesSave": "Guardar",
+    "applyMonth": "Mês",
+    "applyYear": "Ano",
+    "yearTitle": "O teu ano",
+    "yearPrevious": "Ano anterior",
+    "yearNext": "Ano seguinte",
+    "annualTitleYear": "Plano anual {year}",
+    "planEmpty": "Ainda não simulaste um plano para {year}. A simulação usa os valores do formulário acima e fica fixa até a voltares a simular.",
+    "planSimulate": "Simular plano de {year}",
+    "planResimulate": "Voltar a simular",
+    "planResimulateConfirm": "Isto substitui o plano de {year} pelos valores atuais do formulário. Continuar?",
+    "planReplace": "Substituir plano",
+    "planCancel": "Cancelar",
+    "planSimulatedOn": "Simulado em {date}",
+    "planOutdated": "O formulário mudou desde que este plano foi simulado. O plano só muda se o voltares a simular.",
+    "planLoadError": "Não foi possível carregar o plano deste ano. Tenta novamente.",
+    "planSimulateError": "Não foi possível simular o plano. Tenta novamente.",
+    "planSimulateSuccess": "Plano de {year} guardado.",
+    "historyTitle": "Poupado em {year}",
+    "historyHint": "O que adicionaste ou retiraste da tua barragem, pelo mês a que cada montante pertence.",
+    "historyPlanned": "Planeado",
+    "historySaved": "Poupado",
+    "historyDifference": "Diferença",
+    "historyEntriesHeader": "Registos",
+    "historyEntries": "{count, plural, one {# registo} other {# registos}}",
+    "historyRecordedOn": "Registado em {date}",
+    "historyTotal": "Total do ano",
+    "exportNoPlan": "Simula o plano de {year} para o exportar ou enviar por email."
   },
   "unlock": {
     "title": "Desbloquear mais funcionalidades",
@@ -354,7 +386,7 @@
       "description": "Como a Beaver Savings recolhe, utiliza, armazena e protege as suas informações pessoais."
     },
     "title": "Política de Privacidade",
-    "lastUpdated": "Última atualização: 24 de novembro de 2026",
+    "lastUpdated": "Última atualização: 7 de dezembro de 2026",
     "intro": {
       "p1": "A Beaver Savings («Beaver Savings», «nós» ou «nosso») é uma aplicação web de finanças pessoais desenvolvida e operada por <strong>Rodrigo Santos</strong>.",
       "p2": "Esta Política de Privacidade explica como recolhemos, utilizamos, armazenamos e protegemos as informações pessoais quando utiliza a Beaver Savings."
@@ -401,9 +433,10 @@
           "i3": "Rendimentos extra",
           "i4": "Despesas mensais e, se as indicar uma a uma, o nome e o valor de cada despesa",
           "i5": "O seu objetivo de poupança, como montante fixo ou percentagem do rendimento",
-          "i6": "Os depósitos que adiciona à sua barragem de poupança, com a data de cada um"
+          "i6": "Os depósitos e levantamentos que regista na sua barragem de poupança, o mês e o ano a que cada um pertence e a data em que foi registado",
+          "i7": "Os planos anuais que simula: um por ano, com os valores que introduziu e os valores mensais resultantes"
         },
-        "savingsP2": "Estas informações ficam associadas à sua conta para que a Beaver Savings possa disponibilizar as suas funcionalidades de poupança. Conservamos até aos seus 100 planos mais recentes da calculadora, e não apenas o último, para que o coach de poupanças com IA possa resumir os seus hábitos de poupança. Os planos mais antigos são eliminados automaticamente.",
+        "savingsP2": "Estas informações ficam associadas à sua conta para que a Beaver Savings possa disponibilizar as suas funcionalidades de poupança. Conservamos até aos seus 100 planos mais recentes da calculadora, e não apenas o último, para que o coach de poupanças com IA possa resumir os seus hábitos de poupança. Os planos mais antigos são eliminados automaticamente. Cada plano anual é conservado até voltar a simular esse ano, o que o substitui, ou até a sua conta ser eliminada.",
         "savingsP3": "A Beaver Savings não solicita nem recolhe intencionalmente números de conta bancária, números de cartões de pagamento, credenciais de acesso bancário ou outras credenciais bancárias.",
         "sessionHeading": "Informações de sessão e segurança",
         "sessionP1": "Quando se autentica na Beaver Savings, o nosso sistema de autenticação cria informações de sessão que podem incluir:",
@@ -466,7 +499,7 @@
         "p2": "Quando utiliza esta funcionalidade:",
         "steps": {
           "i1": "Os resultados são enviados apenas para o endereço de email da sua conta Beaver Savings. Não é possível escolher outro destinatário.",
-          "i2": "O email contém o resumo mensal e o plano anual apresentados na calculadora e indica o endereço para onde foi enviado.",
+          "i2": "O email contém o plano anual que simulou para o ano que escolher, com o resumo mensal desse plano, e indica o endereço para onde foi enviado.",
           "i3": "A Beaver Savings não guarda uma cópia do email."
         },
         "p3": "O envio de emails desta funcionalidade é efetuado pelo <strong>Resend</strong>.",
@@ -478,10 +511,10 @@
         "p1": "A Beaver Savings inclui um coach de poupanças com IA opcional, o <strong>Bucky</strong>, disponível para utilizadores com sessão iniciada. O Bucky funciona com um modelo de linguagem de grande dimensão executado pela <strong>Scaleway</strong>, um fornecedor de cloud francês, através do seu serviço Generative APIs alojado na União Europeia.",
         "p2": "O coach só é executado quando o pede, por exemplo quando pede dicas para o seu plano ou escreve uma pergunta. Em cada pedido, a Beaver Savings envia à Scaleway as seguintes informações para que o modelo possa gerar uma resposta:",
         "list": {
-          "i1": "O plano de poupança que introduziu na calculadora, como o seu rendimento, subsídios, rendimentos extra, despesas (incluindo o nome e o valor de cada despesa, se as indicar uma a uma), objetivo de poupança e método de poupança",
+          "i1": "O plano de poupança que introduziu na calculadora ou, se tiver simulado um, o seu plano anual para o ano corrente, como o seu rendimento, subsídios, rendimentos extra, despesas (incluindo o nome e o valor de cada despesa, se as indicar uma a uma), objetivo de poupança e método de poupança",
           "i2": "Valores calculados a partir desse plano, como o seu mês típico, a poupança anual prevista e a poupança sugerida",
           "i3": "Um resumo dos seus hábitos de poupança com base nos seus planos recentes, como a poupança mediana e as despesas mensais medianas",
-          "i4": "O montante total poupado na sua barragem e o número de depósitos",
+          "i4": "O montante total poupado na sua barragem e o número de depósitos, e quanto poupou até agora este ano em comparação com o seu plano anual",
           "i5": "A sua moeda preferida e o idioma da aplicação",
           "i6": "O texto de qualquer pergunta que escreva"
         },
@@ -624,7 +657,7 @@
       "description": "Os termos aplicáveis à utilização da Beaver Savings, uma ferramenta gratuita de finanças pessoais e planeamento de poupanças."
     },
     "title": "Termos e Condições",
-    "lastUpdated": "Última atualização: 19 de novembro de 2026",
+    "lastUpdated": "Última atualização: 7 de dezembro de 2026",
     "intro": {
       "welcome": "Bem-vindo à Beaver Savings!",
       "p1": "Estes Termos e Condições explicam como pode utilizar a Beaver Savings, uma aplicação web de finanças pessoais e planeamento de poupanças operada por <strong>Rodrigo Santos</strong>.",
@@ -645,7 +678,7 @@
         "p2": "O serviço pode incluir funcionalidades como:",
         "list": {
           "i1": "Estimativa das despesas mensais e da poupança potencial.",
-          "i2": "Criação de projeções anuais de poupança.",
+          "i2": "Simulação de um plano anual de poupança e acompanhamento do que poupa em cada mês face a esse plano.",
           "i3": "Definição de objetivos de poupança com base num montante fixo ou numa percentagem do rendimento.",
           "i4": "Exportação dos resultados de poupança em PDF ou envio por email para o endereço da sua própria conta.",
           "i5": "Dicas de poupança e respostas às suas perguntas geradas por IA pelo Bucky, o nosso coach de poupanças."

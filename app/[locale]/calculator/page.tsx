@@ -23,15 +23,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CalculatorPage() {
   const t = await getTranslations('calculator');
-  const { user, savedInput, habits, damEntries } = await getCalculatorPageData();
+  const { user, currentPeriod, savedInput, habits, damEntries, plan, planYears } =
+    await getCalculatorPageData();
   const userId = user?.id;
 
   return (
     <div className="flex min-h-full flex-col bg-stone-50 text-stone-900">
-      {/* Bottom padding keeps the last card clear of the floating coach button. */}
+      {/* Bottom padding keeps the last card clear of the desktop floating coach button. */}
       <main
         className={`mx-auto w-full max-w-6xl flex-1 px-6 py-10 print:max-w-none print:px-0 print:py-4 ${
-          userId ? 'pb-24' : ''
+          userId ? 'md:pb-24' : ''
         }`}
       >
         <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
@@ -46,6 +47,9 @@ export default async function CalculatorPage() {
             habits={habits}
             savedInput={savedInput}
             damEntries={damEntries}
+            currentPeriod={currentPeriod}
+            plan={plan}
+            planYears={planYears}
           />
         </div>
       </main>

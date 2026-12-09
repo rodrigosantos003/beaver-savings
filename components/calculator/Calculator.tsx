@@ -1,26 +1,29 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 import { DamEntry } from '@/lib/api/dam';
+import type { StoredPlan } from '@/lib/api/plans';
+import { useDashboardView } from '@/lib/hooks/useDashboardView';
+import { usePlan } from '@/lib/hooks/usePlan';
 import { type Currency, DEFAULT_CURRENCY, isCurrency } from '@/shared/currency';
 import {
   DEFAULT_CHRISTMAS_MONTH,
   DEFAULT_HOLIDAY_MONTH,
-  calculateAnnualPlan,
   calculateTypicalMonth,
 } from '@/shared/savings/calculate';
 import { sanitizeExpenseItems, sumExpenses } from '@/shared/savings/expenses';
+import type { Period } from '@/shared/savings/period';
 import { suggestSavings } from '@/shared/savings/suggestions';
 import type { SavingsInput } from '@/shared/savings/types';
 
 import type { CalculatorHabits } from '../../lib/api/calculator';
 import { usePersistInput } from '../../lib/hooks/usePersistInput';
 import { CalculatorForm } from './CalculatorForm';
-import { CoachPanel, CoachToggle } from './CoachPanel';
+import { useShareCoachInput } from './Coach';
 import { ExportBar } from './ExportBar';
 import { Results } from './Results';
 
@@ -76,6 +79,10 @@ export type CalculatorProps = {
   savedInput?: SavingsInput | null;
   habits?: CalculatorHabits | null;
   damEntries: DamEntry[] | null;
+  currentPeriod: Period;
+  /** The stored plan for the current year, if one was simulated. */
+  plan?: StoredPlan | null;
+  planYears?: number[] | null;
 };
 
 export function Calculator({
@@ -84,22 +91,25 @@ export function Calculator({
   savedInput = null,
   habits = null,
   damEntries,
+  currentPeriod,
+  plan = null,
+  planYears = null,
 }: CalculatorProps) {
   const locale = useLocale();
   const t = useTranslations('unlock');
   const loggedIn = !!userId;
+  const view = useDashboardView();
 
   const currency: Currency =
     preferredCurrency && isCurrency(preferredCurrency) ? preferredCurrency : DEFAULT_CURRENCY;
 
   const [input, setInput] = useState<SavingsInput>(() => mergeSavedInput(savedInput));
-  const [coachOpen, setCoachOpen] = useState(false);
-  const closeCoach = useCallback(() => setCoachOpen(false), []);
   const monthNames = useMemo(() => monthLabels(locale), [locale]);
   const month = useMemo(() => calculateTypicalMonth(input), [input]);
-  const plan = useMemo(() => (loggedIn ? calculateAnnualPlan(input) : null), [input, loggedIn]);
+  const planState = usePlan(loggedIn, currentPeriod.year, plan, planYears ?? []);
 
   usePersistInput(input, loggedIn);
+  useShareCoachInput(input, loggedIn);
 
   const suggestions = useMemo(() => {
     if (!loggedIn) return undefined;
@@ -112,15 +122,26 @@ export function Calculator({
   }, [loggedIn, input, habits]);
 
   const calculator = (
-    <div className="grid min-w-0 gap-8">
+    <div className="grid min-w-0 grid-cols-1 gap-8">
       <Results
+        input={input}
         month={month}
-        plan={plan}
         monthNames={monthNames}
+        currentPeriod={currentPeriod}
+        planState={loggedIn ? planState : null}
         subsidiesInTwelfths={input.subsidiesInTwelfths}
         userId={userId}
         currency={currency}
         damEntries={damEntries}
+        view={loggedIn ? view : 'calculator'}
+        planFooter={
+          <ExportBar
+            year={planState.year}
+            plan={planState.plan}
+            monthNames={monthNames}
+            currency={currency}
+          />
+        }
       >
         <CalculatorForm
           input={input}
@@ -132,9 +153,7 @@ export function Calculator({
         />
       </Results>
 
-      {loggedIn ? (
-        <ExportBar input={input} monthNames={monthNames} currency={currency} />
-      ) : (
+      {loggedIn ? null : (
         <section className="flex flex-col items-start gap-4 rounded-xl border border-beaver-200 bg-beaver-50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="grid gap-1">
             <h2 className="text-lg font-semibold text-stone-950">{t('title')}</h2>
@@ -151,16 +170,7 @@ export function Calculator({
     </div>
   );
 
-  // The coach API needs a session, so anonymous users just get the calculator.
-  if (!loggedIn) return calculator;
-
-  return (
-    <>
-      {calculator}
-      <CoachPanel input={input} open={coachOpen} onClose={closeCoach} />
-      <CoachToggle open={coachOpen} onToggle={() => setCoachOpen((open) => !open)} />
-    </>
-  );
+  return calculator;
 }
 
 function monthLabels(locale: string): string[] {

@@ -1,5 +1,8 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with
+code in this repository.
+
 @AGENTS.md
 
 Beaver Savings is a savings calculator (with a savings "dam" tracker and an AI
@@ -16,8 +19,9 @@ yarn dev          # http://localhost:3000 (no service worker in dev)
 yarn lint
 yarn typecheck    # next typegen && tsc --noEmit
 yarn test         # Vitest, runs {shared,server}/**/*.test.ts
+yarn test:watch   # Vitest in watch mode
 yarn vitest run shared/savings/calculate.test.ts   # single test file
-yarn format       # Prettier (sorts imports too)
+yarn format       # Prettier (sorts imports too); format:check to verify
 yarn build        # eslint + next build --webpack
 ```
 
@@ -59,6 +63,11 @@ ESLint enforces these boundaries. Use the `@/` path alias.
   `localePrefix: 'as-needed'`. All pages live under `app/[locale]/`. `proxy.ts`
   (Next 16's replacement for `middleware.ts`) runs i18n and redirects signed-in
   users away from `/`, `/login`, `/signup`.
+- **AI coach and email**: `server/lib/ai.ts` calls Scaleway Generative APIs
+  (EU-hosted, OpenAI-compatible) with plain `fetch`, no SDK; prompts live in
+  `server/coach/coach.prompts.ts`. Email goes through Resend
+  (`server/lib/email.ts`). Both are personal-data processors, so changing either
+  triggers the Privacy Policy rules in AGENTS.md.
 - **PWA**: Serwist, source `app/sw.ts`, configured in `next.config.ts`.
   `public/sw.js` is generated.
 

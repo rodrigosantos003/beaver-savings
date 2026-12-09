@@ -4,22 +4,24 @@ import { SyntheticEvent, useState } from 'react';
 
 import { useLocale, useTranslations } from 'next-intl';
 
+import type { StoredPlan } from '@/lib/api/plans';
 import { authClient } from '@/lib/auth-client';
 import { API_URL } from '@/lib/constants';
 import { isIOS, isStandalone } from '@/lib/pwa';
 import { downloadFile, shareFile } from '@/lib/share-file';
 import type { Currency } from '@/shared/currency';
 import { buildSavingsPdf } from '@/shared/savings/savings-pdf';
-import type { SavingsInput } from '@/shared/savings/types';
 
 type ExportBarProps = {
-  input: SavingsInput;
+  year: number;
+  /** Exports always use the stored plan, never the live form. */
+  plan: StoredPlan | null;
   monthNames: string[];
   /** The currency the calculator shows, so the email matches what the user sees. */
   currency: Currency;
 };
 
-export function ExportBar({ input, monthNames, currency }: ExportBarProps) {
+export function ExportBar({ year, plan, monthNames, currency }: ExportBarProps) {
   const t = useTranslations('calculator');
   const locale = useLocale();
   // The server only ever sends to the signed-in user's own address, so show that one.
@@ -28,13 +30,14 @@ export function ExportBar({ input, monthNames, currency }: ExportBarProps) {
 
   async function sendEmail(event: SyntheticEvent) {
     event.preventDefault();
+    if (!plan) return;
     setStatus('sending');
 
     try {
       const response = await fetch(`${API_URL}/savings/email`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...input, currency, locale }),
+        body: JSON.stringify({ year: plan.year, currency, locale }),
         credentials: 'include',
       });
 
@@ -53,20 +56,23 @@ export function ExportBar({ input, monthNames, currency }: ExportBarProps) {
   // print sheet from), so build the PDF here and hand it to the share sheet instead.
   // Kept synchronous up to navigator.share so the tap's user activation is still valid.
   function exportPdf() {
+    if (!plan) return;
     if (!(isIOS() && isStandalone())) {
       window.print();
       return;
     }
 
+    const { input } = plan;
     const bytes = buildSavingsPdf({
       input,
+      plan,
       currency,
       locale,
       labels: {
         title: t('title'),
         monthTitle: t('monthTitle'),
         monthHint: t(input.subsidiesInTwelfths ? 'monthHintTwelfths' : 'monthHint'),
-        annualTitle: t('annualTitle'),
+        annualTitle: t('annualTitleYear', { year: plan.year }),
         annualHint: t(input.subsidiesInTwelfths ? 'annualHintTwelfths' : 'annualHint'),
         net: t('net'),
         expenses: t('expensesLabel'),
@@ -81,11 +87,9 @@ export function ExportBar({ input, monthNames, currency }: ExportBarProps) {
       monthNames,
       generatedAt: new Date(),
     });
-    const file = new File(
-      [bytes],
-      `beaver-savings-plan-${new Date().toISOString().slice(0, 10)}.pdf`,
-      { type: 'application/pdf' },
-    );
+    const file = new File([bytes], `beaver-savings-plan-${plan.year}.pdf`, {
+      type: 'application/pdf',
+    });
 
     void shareFile(file).then((shared) => {
       if (!shared) downloadFile(file);
@@ -96,13 +100,17 @@ export function ExportBar({ input, monthNames, currency }: ExportBarProps) {
 
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm print:hidden sm:flex-row sm:items-end sm:justify-between">
-      <button
-        type="button"
-        onClick={exportPdf}
-        className="inline-flex h-11 items-center justify-center rounded-full border border-stone-200 px-5 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50"
-      >
-        {t('exportPdf')}
-      </button>
+      <div className="grid gap-2">
+        <button
+          type="button"
+          onClick={exportPdf}
+          disabled={!plan}
+          className="inline-flex h-11 items-center justify-center rounded-full border border-stone-200 px-5 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50 disabled:opacity-60"
+        >
+          {t('exportPdf')}
+        </button>
+        {plan ? null : <p className="text-sm text-stone-500">{t('exportNoPlan', { year })}</p>}
+      </div>
       <form className="flex flex-1 flex-col gap-2 sm:max-w-md" onSubmit={sendEmail}>
         <p className="text-sm font-medium text-stone-700">{t('email')}</p>
         <div className="flex items-center justify-between gap-2">
@@ -111,7 +119,7 @@ export function ExportBar({ input, monthNames, currency }: ExportBarProps) {
           </p>
           <button
             type="submit"
-            disabled={!email || status === 'sending'}
+            disabled={!email || !plan || status === 'sending'}
             className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-secondary px-4 text-sm font-semibold text-white transition-colors hover:bg-secondary-hover disabled:opacity-60"
           >
             {status === 'sending' ? t('sending') : t('send')}

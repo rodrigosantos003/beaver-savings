@@ -4,8 +4,6 @@ import { SyntheticEvent, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import type { DamEntry } from '../../lib/hooks/useDam';
-
 const MAX_ROWS = 10;
 const ROW_H = 14;
 const GROUND_Y = 170;
@@ -20,24 +18,14 @@ function damProgress(total: number) {
 }
 
 type Props = {
+  /** All-time total of every deposit and withdrawal. */
   total: number;
-  entries: DamEntry[] | null;
-  onRemove: (id: string) => void;
   onWithdraw: (amount: number) => Promise<boolean>;
   busy?: boolean;
   money: (value: number) => string;
-  dateFmt: Intl.DateTimeFormat;
 };
 
-export function SavingsDam({
-  total,
-  entries,
-  onRemove,
-  onWithdraw,
-  busy = false,
-  money,
-  dateFmt,
-}: Props) {
+export function SavingsDam({ total, onWithdraw, busy = false, money }: Props) {
   const t = useTranslations('calculator');
   const [withdrawInput, setWithdrawInput] = useState('');
 
@@ -62,7 +50,7 @@ export function SavingsDam({
       <h2 className="text-lg font-semibold text-stone-900">{t('damTitle')}</h2>
       <p className="mt-1 text-sm text-stone-600">{t('damHint')}</p>
 
-      {/* The drawing spans the whole card; total, withdraw and history sit in a row below it. */}
+      {/* The drawing spans the whole card; total and withdraw sit in a row below it. */}
       <div className="mt-4 grid gap-6">
         <svg
           viewBox={`0 ${top} 320 ${190 - top}`}
@@ -113,7 +101,7 @@ export function SavingsDam({
           </text>
         </svg>
 
-        <div className="grid items-start gap-6 md:grid-cols-3">
+        <div className="grid items-start gap-6 md:grid-cols-2">
           <div className="min-w-0">
             <p className="text-3xl font-semibold text-secondary">{money(total)}</p>
             <p className="text-sm text-stone-600">
@@ -152,38 +140,6 @@ export function SavingsDam({
                 </p>
               ) : null}
             </form>
-          ) : null}
-
-          {entries && entries.length > 0 ? (
-            <details className="min-w-0">
-              <summary className="cursor-pointer text-sm font-medium text-stone-800">
-                {t('damHistory', { count: entries.length })}
-              </summary>
-              <ul className="mt-2 divide-y divide-stone-200">
-                {entries.map((e) => (
-                  <li key={e.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                    <div className="min-w-0">
-                      <p className="font-medium text-stone-800">
-                        {money(e.amount)}
-                        {e.amount < 0 ? (
-                          <span className="ml-2 rounded bg-stone-200 px-1.5 py-0.5 text-xs font-normal text-stone-700">
-                            {t('withdrawal')}
-                          </span>
-                        ) : null}
-                      </p>
-                      <p className="text-stone-500">{dateFmt.format(new Date(e.createdAt))}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onRemove(e.id)}
-                      className="rounded-lg border border-stone-300 px-3 py-1 text-red-600 hover:bg-white"
-                    >
-                      {t('remove')}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </details>
           ) : null}
         </div>
       </div>

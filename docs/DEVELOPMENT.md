@@ -41,7 +41,7 @@ available in Portuguese and English and can be installed as a PWA.
 ├── server/                  # Server-only code (every file imports 'server-only')
 │   ├── auth/                # Better Auth config, session helpers, auth emails
 │   ├── db/                  # Cached Mongoose connection
-│   ├── calculator/, dam/, coach/, savings/, account/, retention/, health/
+│   ├── calculator/, plans/, dam/, coach/, savings/, account/, retention/, health/
 │   │                        # One folder per feature: *.service.ts, *.repository.ts, *.schema.ts
 │   └── lib/                 # route() wrapper, errors, rate limit, retry, email, AI client
 ├── shared/                  # Pure TypeScript used by both sides (calculations, currencies)
@@ -96,12 +96,15 @@ All routes live under `/api` and require a signed-in session unless marked
 | `GET`    | `/api/snapshots/latest`              | Load the most recent calculator input                   |
 | `GET`    | `/api/snapshots/habits`              | Spending habits derived from recent snapshots           |
 | `DELETE` | `/api/snapshots`                     | Delete all of the user's snapshots                      |
-| `GET`    | `/api/dam`                           | List savings dam entries                                |
-| `POST`   | `/api/dam`                           | Add a savings dam entry                                 |
+| `GET`    | `/api/plans`                         | Years that have a stored annual plan                    |
+| `GET`    | `/api/plans/:year`                   | Stored annual plan for a year (404 if none)             |
+| `PUT`    | `/api/plans/:year`                   | Simulate (or re-simulate) that year's plan              |
+| `GET`    | `/api/dam`                           | List savings dam entries and the all-time total         |
+| `POST`   | `/api/dam`                           | Add a dam entry for a year and month (not future)       |
 | `DELETE` | `/api/dam/:id`                       | Remove a savings dam entry                              |
 | `GET`    | `/api/coach/insights`                | AI-generated insights (10 per minute)                   |
 | `POST`   | `/api/coach/ask`                     | Ask the AI coach a question (10 per minute)             |
-| `POST`   | `/api/savings/email`                 | Email the savings summary (5 per minute)                |
+| `POST`   | `/api/savings/email`                 | Email a year's stored plan (5 per minute)               |
 | `GET`    | `/api/account/export`                | Export all of the user's data (5 per minute)            |
 | `GET`    | `/api/maintenance/inactive-accounts` | Cron only, needs `Authorization: Bearer $CRON_SECRET`   |
 
@@ -112,7 +115,7 @@ The Privacy Policy states that inactive accounts are deleted. The
 `/api/maintenance/inactive-accounts` every day to enforce it:
 
 - After **24 months** without activity, the account and its sessions, dam
-  entries and calculator snapshots are deleted.
+  entries, annual plans and calculator snapshots are deleted.
 - Verified users get a warning email **30 days** before deletion. Unverified
   accounts are deleted without a warning.
 - Each run is capped at 20 warnings and 100 deletions so it fits within one

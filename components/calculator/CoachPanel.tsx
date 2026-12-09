@@ -26,14 +26,15 @@ type Message = { id: number; role: 'user' | 'coach'; text: string };
 type ErrorKind = 'noPlan' | 'rateLimited' | 'unavailable';
 
 type Props = {
-  input: SavingsInput;
-  /** Whether the pop-up is showing; the floating CoachToggle opens and closes it. */
+  /** The calculator's live input, or null when the calculator is not on screen. */
+  getInput: () => SavingsInput | null;
+  /** Whether the pop-up is showing; CoachToggle or the tab bar's coach button opens it. */
   open: boolean;
   onClose: () => void;
 };
 
 /** Chat pop-up anchored to the bottom-right corner, above the floating CoachToggle. */
-export function CoachPanel({ input, open, onClose }: Props) {
+export function CoachPanel({ getInput, open, onClose }: Props) {
   const t = useTranslations('coach');
   const locale: CoachLocale = useLocale() === 'en' ? 'en' : 'pt';
 
@@ -79,7 +80,8 @@ export function CoachPanel({ input, open, onClose }: Props) {
     try {
       // The coach reads the saved snapshot; save now so it sees what is on screen
       // rather than waiting for the debounced autosave. Identical input is a no-op server-side.
-      await saveCalculatorInput(input).catch(() => {});
+      const input = getInput();
+      if (input) await saveCalculatorInput(input).catch(() => {});
       const { advice } = await call();
       push('coach', advice);
       return true;
@@ -122,7 +124,7 @@ export function CoachPanel({ input, open, onClose }: Props) {
       // Phones: a full-screen sheet. Larger screens: a pop-up just above the floating button.
       // Both stop at the top of the on-screen keyboard so the question box stays visible.
       style={{ '--keyboard-inset': `${keyboardInset}px` } as CSSProperties}
-      className={`fixed inset-x-0 top-0 bottom-[var(--keyboard-inset)] z-40 flex origin-bottom flex-col overflow-hidden bg-beaver-50 pt-[env(safe-area-inset-top)] transition-[opacity,scale,visibility] duration-200 sm:inset-x-auto sm:top-auto sm:right-4 sm:bottom-[calc(5rem+env(safe-area-inset-bottom)+var(--keyboard-inset))] sm:h-[min(36rem,calc(100dvh-7rem-var(--keyboard-inset)))] sm:w-[calc(100vw-2rem)] sm:max-w-sm sm:origin-bottom-right sm:rounded-2xl sm:border sm:border-beaver-200 sm:pt-0 sm:shadow-2xl print:hidden ${
+      className={`fixed inset-x-0 top-0 bottom-[var(--keyboard-inset)] z-40 flex origin-bottom flex-col overflow-hidden bg-beaver-50 pt-[env(safe-area-inset-top)] transition-[opacity,scale,visibility] duration-200 sm:inset-x-auto sm:top-auto sm:right-4 sm:bottom-[calc(5rem+var(--bottom-inset)+var(--keyboard-inset))] sm:h-[min(36rem,calc(100dvh-7rem-var(--bottom-inset)-var(--keyboard-inset)))] sm:w-[calc(100vw-2rem)] sm:max-w-sm sm:origin-bottom-right sm:rounded-2xl sm:border sm:border-beaver-200 sm:pt-0 sm:shadow-2xl print:hidden ${
         open ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0'
       }`}
     >
@@ -257,7 +259,21 @@ export function CoachPanel({ input, open, onClose }: Props) {
   );
 }
 
-/** Floating button that opens and closes the coach pop-up. */
+/**
+ * The turning neon ring and glassy core behind Bucky's buttons. The parent needs `bucky-orb`,
+ * `relative`, `overflow-hidden` and `rounded-full`; its content must be `relative` to sit on top.
+ */
+export function BuckyOrbLayers() {
+  return (
+    <>
+      {/* A square twice the button's width covers its corners at every angle as it turns. */}
+      <span className="bucky-orb-ring absolute top-1/2 left-1/2 aspect-square w-[200%] -translate-x-1/2 -translate-y-1/2" />
+      <span className="absolute inset-[3px] rounded-full bg-[radial-gradient(circle_at_30%_25%,#5fd39a_0%,#2a8a5b_50%,#134a32_100%)] shadow-[inset_0_1px_3px_rgba(255,255,255,0.35),inset_0_-4px_10px_rgba(0,0,0,0.45)]" />
+    </>
+  );
+}
+
+/** Floating button that opens and closes the coach pop-up; phones use the tab bar instead. */
 export function CoachToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const t = useTranslations('coach');
 
@@ -268,13 +284,14 @@ export function CoachToggle({ open, onToggle }: { open: boolean; onToggle: () =>
       aria-expanded={open}
       aria-controls="coach-panel"
       aria-label={open ? t('close') : undefined}
-      // On phones the open sheet has its own close button and would sit under this one.
-      className={`fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center gap-2 rounded-full bg-secondary px-4 text-sm font-medium text-white shadow-lg transition-colors hover:bg-secondary-hover print:hidden ${
-        open ? 'max-sm:hidden' : ''
+      className={`bucky-orb fixed right-4 bottom-[calc(1rem+var(--bottom-inset))] z-40 flex h-12 min-w-12 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-white transition-[filter] hover:brightness-110 max-md:hidden print:hidden ${
+        open ? 'bucky-orb-active' : ''
       }`}
     >
+      <BuckyOrbLayers />
       {open ? (
         <svg
+          className="relative"
           width="20"
           height="20"
           viewBox="0 0 24 24"
@@ -287,10 +304,12 @@ export function CoachToggle({ open, onToggle }: { open: boolean; onToggle: () =>
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
       ) : (
-        <>
-          <span aria-hidden="true">🦫</span>
+        <span className="relative flex items-center gap-2 px-4 [text-shadow:0_0_8px_rgba(160,255,215,0.6)]">
+          <span aria-hidden="true" className="drop-shadow-[0_0_8px_rgba(200,255,230,0.95)]">
+            🦫
+          </span>
           {t('open')}
-        </>
+        </span>
       )}
     </button>
   );

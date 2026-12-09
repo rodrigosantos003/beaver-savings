@@ -87,6 +87,7 @@ function createAuth() {
           await Promise.all([
             db.collection('dam_entries').deleteMany(query),
             db.collection('calculator_snapshots').deleteMany(query),
+            db.collection('annual_plans').deleteMany(query),
             db.collection('passkeys').deleteMany(query),
           ]);
         },

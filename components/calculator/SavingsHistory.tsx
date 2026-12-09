@@ -60,7 +60,9 @@ export function SavingsHistory({
         <h2 className="text-lg font-semibold text-stone-900">{t('historyTitle', { year })}</h2>
         <p className="mt-1 text-sm text-stone-600">{t('historyHint')}</p>
       </div>
-      <div className="overflow-x-auto">
+      {/* relative: the sr-only header label is absolute and would otherwise escape the scroll
+          box and widen the whole page on phones. */}
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-140 text-left text-sm">
           <thead className="border-y border-stone-200 bg-stone-50 text-stone-500">
             <tr>

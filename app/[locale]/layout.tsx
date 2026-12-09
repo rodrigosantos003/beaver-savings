@@ -10,6 +10,7 @@ import { Header } from '@/components/Header';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
+import { CoachProvider } from '@/components/calculator/Coach';
 import { routing } from '@/i18n/routing';
 import { appleStartupImages } from '@/lib/apple-splash';
 import { SITE_URL } from '@/lib/constants';
@@ -112,12 +113,14 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <OfflineBanner />
-          <Header />
-          <PWAInstallPrompt />
-          <UpdatePrompt />
-          <main className="flex flex-1 flex-col">{children}</main>
-          <Footer />
+          <CoachProvider>
+            <OfflineBanner />
+            <Header />
+            <PWAInstallPrompt />
+            <UpdatePrompt />
+            <main className="flex flex-1 flex-col">{children}</main>
+            <Footer />
+          </CoachProvider>
         </NextIntlClientProvider>
       </body>
     </html>

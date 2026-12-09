@@ -5,20 +5,16 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { useRouter } from '@/i18n/navigation';
 import { authClient } from '@/lib/auth-client';
 
 import { CredentialsForm } from './CredentialsForm';
 
-export function QuickLogin({ initialLoggedIn }: { initialLoggedIn: boolean }) {
+export function QuickLogin() {
   const t = useTranslations('nav');
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session } = authClient.useSession();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const pathname = usePathname();
-
-  const loggedIn = isPending ? initialLoggedIn : !!session;
 
   useEffect(() => {
     if (!open) {
@@ -35,31 +31,8 @@ export function QuickLogin({ initialLoggedIn }: { initialLoggedIn: boolean }) {
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open]);
 
-  if (loggedIn) {
-    return (
-      <div className="flex flex-row flex-wrap items-center gap-x-4 gap-y-2">
-        <button
-          type="button"
-          className="text-sm font-medium text-stone-500 transition-colors hover:text-stone-900"
-          onClick={async () => {
-            await authClient.signOut();
-            router.refresh();
-          }}
-        >
-          {t('signOut')}
-        </button>
-        <button
-          type="button"
-          className="text-sm font-medium text-stone-500 transition-colors hover:text-stone-900"
-          onClick={() => router.push('/calculator')}
-        >
-          {t('calculator')}
-        </button>
-      </div>
-    );
-  }
-
-  if (pathname === '/login' || pathname === '/signup') {
+  // Signed-in users get the account menu instead.
+  if (session || pathname === '/login' || pathname === '/signup') {
     return null;
   }
 

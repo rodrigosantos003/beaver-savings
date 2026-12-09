@@ -54,7 +54,13 @@
     "backToHome": "Back to home",
     "back": "Back",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "dashboard": "Dashboard",
+    "dam": "Dam",
+    "plan": "Year",
+    "account": "Account",
+    "accountMenu": "Account menu",
+    "language": "Language"
   },
   "hero": {
     "badge": "Savings calculator for Portugal",

@@ -168,6 +168,25 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* What floating elements (coach button, toasts, install prompt) must clear at the bottom. */
+:root {
+  --tab-bar-height: 4rem;
+  --bottom-inset: env(safe-area-inset-bottom);
+}
+
+@media (width < 48rem) {
+  body:has(#app-tab-bar) {
+    --bottom-inset: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+    padding-bottom: var(--tab-bar-height);
+  }
+}
+
+@media print {
+  body:has(#app-tab-bar) {
+    padding-bottom: 0;
+  }
+}
+
 button {
   cursor: pointer;
 }
@@ -230,6 +249,55 @@ nav a {
 
 @media (prefers-reduced-motion: reduce) {
   .river-wave-track {
+    animation: none;
+  }
+}
+
+/* Bucky's raised tab-bar button: a dark glass orb with a turning neon ring and a soft glow. */
+/* The first shadow is a white ring that separates the orb from the tab bar behind it. */
+.bucky-orb {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 8px 18px -6px rgb(29 107 69 / 0.7),
+    0 0 16px rgb(56 214 160 / 0.3);
+  animation: bucky-breathe 3.2s ease-in-out infinite;
+}
+
+.bucky-orb-active {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 8px 18px -6px rgb(29 107 69 / 0.7),
+    0 0 28px rgb(56 214 160 / 0.75);
+  animation: none;
+}
+
+.bucky-orb-ring {
+  background: conic-gradient(from 0deg, #2d8659, #38d6a0, #8ef0ff, #d4f56a, #2d8659);
+  animation: bucky-spin 4s linear infinite;
+}
+
+.bucky-orb-active .bucky-orb-ring {
+  animation-duration: 1.2s;
+}
+
+@keyframes bucky-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes bucky-breathe {
+  50% {
+    box-shadow:
+      0 0 0 4px #fff,
+      0 8px 18px -6px rgb(29 107 69 / 0.7),
+      0 0 26px rgb(56 214 160 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bucky-orb,
+  .bucky-orb-ring {
     animation: none;
   }
 }

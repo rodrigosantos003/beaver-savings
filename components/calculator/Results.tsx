@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { useLocale, useTranslations } from 'next-intl';
 
+import type { DashboardView } from '@/lib/hooks/useDashboardView';
 import type { PlanState } from '@/lib/hooks/usePlan';
 import type { Currency } from '@/shared/currency';
 import { isSameInput } from '@/shared/savings/compare';
@@ -34,6 +35,10 @@ type ResultsProps = {
   planState: PlanState | null;
   children?: ReactNode;
   damEntries: DamEntry[] | null;
+  /** Signed-out users only ever get the calculator view. */
+  view?: DashboardView;
+  /** Rendered at the end of the plan view. */
+  planFooter?: ReactNode;
 };
 
 type Feedback = { kind: 'success' | 'error'; message: string };
@@ -49,6 +54,8 @@ export function Results({
   planState,
   children,
   damEntries,
+  view = 'calculator',
+  planFooter,
 }: ResultsProps) {
   const t = useTranslations('calculator');
   const locale = useLocale();
@@ -140,9 +147,13 @@ export function Results({
   const fieldClass =
     'rounded-xl border border-stone-300 bg-white px-3 py-2 text-base text-stone-900';
 
+  // Inactive views stay in the printout, which has always held the month result and the plan.
+  const shownIn = (name: DashboardView) => (view === name ? 'grid' : 'hidden print:grid');
+  // minmax(0, 1fr) columns let the wide plan table scroll inside its card on phones.
+
   return (
-    <div className="grid gap-6">
-      <div className="grid items-start gap-6 md:grid-cols-2 md:gap-x-8">
+    <div className="grid grid-cols-1 gap-6">
+      <div className={`items-start gap-6 md:grid-cols-2 md:gap-x-8 ${shownIn('calculator')}`}>
         {/* Left column: the form */}
         <div className="min-w-0">{children}</div>
 
@@ -244,7 +255,7 @@ export function Results({
       </div>
 
       {/* Savings dam, full width: always the all-time total */}
-      {userId ? (
+      {userId && view === 'dam' ? (
         <SavingsDam
           total={total}
           onWithdraw={(amount) => withdraw(amount, currentPeriod)}
@@ -255,7 +266,7 @@ export function Results({
 
       {/* Stored plan and what was actually saved, for the selected year */}
       {userId && planState ? (
-        <>
+        <div className={`grid-cols-1 gap-6 ${shownIn('plan')}`}>
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
             <h2 className="text-xl font-semibold text-stone-900">{t('yearTitle')}</h2>
             <YearPicker year={planState.year} years={years} onChange={planState.selectYear} />
@@ -284,13 +295,14 @@ export function Results({
             money={money}
             dateFmt={dateFmt}
           />
-        </>
+          {planFooter}
+        </div>
       ) : null}
 
       <div aria-live="polite" role="status" className="print:hidden">
         {feedback ? (
           <div
-            className={`fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 max-w-sm rounded-xl px-4 py-3 text-sm text-white shadow-lg ${
+            className={`fixed right-4 bottom-[calc(1.5rem+var(--bottom-inset))] z-50 md:bottom-[calc(5rem+var(--bottom-inset))] max-w-sm rounded-xl px-4 py-3 text-sm text-white shadow-lg ${
               feedback.kind === 'success' ? 'bg-secondary' : 'bg-red-600'
             }`}
           >

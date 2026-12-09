@@ -108,3 +108,36 @@ export function LanguageSwitcher() {
     </div>
   );
 }
+
+export function LanguageSelect({ className }: { className?: string }) {
+  const t = useTranslations('languageSwitcher');
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isPending, startTransition] = useTransition();
+
+  function select(next: string) {
+    if (next === locale) return;
+    // Keeps the query, e.g. the open dashboard view.
+    const href = `${pathname}${window.location.search}`;
+    startTransition(() => {
+      router.replace(href, { locale: next as Locale });
+    });
+  }
+
+  return (
+    <select
+      aria-label={t('label')}
+      value={locale}
+      disabled={isPending}
+      onChange={(event) => select(event.target.value)}
+      className={className}
+    >
+      {routing.locales.map((l) => (
+        <option key={l} value={l}>
+          {t(`locales.${l}`)}
+        </option>
+      ))}
+    </select>
+  );
+}

@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation';
 
 const BACK_PAGES = ['/privacy-policy', '/terms-and-conditions', '/signup', '/login'];
 
-export function NavLinks({ hasSession }: { hasSession: boolean }) {
+export function NavLinks() {
   const pathname = usePathname();
   const t = useTranslations('nav');
   const showBack = BACK_PAGES.includes(pathname);
@@ -23,20 +23,20 @@ export function NavLinks({ hasSession }: { hasSession: boolean }) {
     );
   }
 
-  return !hasSession ? (
+  return (
     <>
       <Link
         href="/landing#features"
-        className="hidden text-sm font-medium text-stone-500 transition-colors hover:text-stone-900 sm:inline"
+        className="text-sm font-medium text-stone-500 transition-colors hover:text-stone-900"
       >
         {t('features')}
       </Link>
       <Link
         href="/landing#how-it-works"
-        className="hidden text-sm font-medium text-stone-500 transition-colors hover:text-stone-900 sm:inline"
+        className="text-sm font-medium text-stone-500 transition-colors hover:text-stone-900"
       >
         {t('howItWorks')}
       </Link>
     </>
-  ) : null;
+  );
 }

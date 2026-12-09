@@ -54,7 +54,13 @@
     "backToHome": "Voltar ao início",
     "back": "Voltar",
     "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "dashboard": "Painel",
+    "dam": "Barragem",
+    "plan": "Ano",
+    "account": "Conta",
+    "accountMenu": "Menu da conta",
+    "language": "Idioma"
   },
   "hero": {
     "badge": "Calculadora de poupança para Portugal",

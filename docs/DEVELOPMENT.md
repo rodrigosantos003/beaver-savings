@@ -3,8 +3,8 @@
 How the [Beaver Savings](../README.md) code is organised and how to work on it.
 It is a single Next.js app: the pages (calculator, savings "dam", AI coach,
 accounts, legal pages) and the API they call are deployed together to Vercel as
-the `beaver-savings` project, at <https://beaver-savings.vercel.app>. The UI is
-available in Portuguese and English and can be installed as a PWA.
+the `beaver-savings` project, at <https://beaversavings.rodrigo-santos.pt>. The
+UI is available in Portuguese and English and can be installed as a PWA.
 
 ## Stack
 
@@ -122,7 +122,7 @@ The Privacy Policy states that inactive accounts are deleted. The
   serverless invocation.
 
 The workflow reads the `API_URL` repository variable (set it to
-`https://beaver-savings.vercel.app/api`) and the `CRON_SECRET` secret.
+`https://beaversavings.rodrigo-santos.pt/api`) and the `CRON_SECRET` secret.
 
 ## Environment variables
 
@@ -144,8 +144,11 @@ they come from the project settings.
 
 \* Only needed for the coach and the retention job respectively.
 
-\*\* By default: `https://beaver-savings.vercel.app` in production, the
-deployment URL on previews, and `http://localhost:3000` locally.
+\*\* By default: the project's production domain in production (Vercel's
+`VERCEL_PROJECT_PRODUCTION_URL` system variable), the deployment URL on
+previews, and `http://localhost:3000` locally. To change the domain, change it
+in Vercel's domain settings; no code changes are needed. Keep "Automatically
+expose System Environment Variables" enabled in the Vercel project settings.
 
 ## Development
 

@@ -85,9 +85,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         'max-snippet': -1,
       },
     },
-    verification: {
-      google: 'DklI2pa9po4FGYTmMgU4V4uFQgremMx-r7yd0IXrFIY',
-    },
     appleWebApp: {
       capable: true,
       title: t('siteName'),

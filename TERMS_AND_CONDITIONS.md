@@ -261,7 +261,7 @@ opportunity to read our Privacy Policy.
 
 Our Privacy Policy is available at:
 
-https://beaver-savings.vercel.app/privacy-policy
+https://beaversavings.rodrigo-santos.pt/privacy-policy
 
 These Terms and Conditions do not replace the Privacy Policy or any consent or
 other legal basis required for processing personal data.
@@ -368,7 +368,7 @@ contact:
 **Rodrigo Santos**  
 Email: rodrigo.s.santos003@gmail.com
 
-Website: https://beaver-savings.vercel.app
+Website: https://beaversavings.rodrigo-santos.pt
 
 We will do our best to respond to your enquiry within a reasonable period.
 

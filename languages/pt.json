@@ -375,6 +375,7 @@
   },
   "languageSwitcher": {
     "label": "Alterar idioma",
+    "saveFailed": "Não foi possível guardar o idioma. Tente novamente.",
     "locales": {
       "en": "English",
       "pt": "Português"
@@ -386,7 +387,7 @@
       "description": "Como a Beaver Savings recolhe, utiliza, armazena e protege as suas informações pessoais."
     },
     "title": "Política de Privacidade",
-    "lastUpdated": "Última atualização: 7 de dezembro de 2026",
+    "lastUpdated": "Última atualização: 10 de dezembro de 2026",
     "intro": {
       "p1": "A Beaver Savings («Beaver Savings», «nós» ou «nosso») é uma aplicação web de finanças pessoais desenvolvida e operada por <strong>Rodrigo Santos</strong>.",
       "p2": "Esta Política de Privacidade explica como recolhemos, utilizamos, armazenamos e protegemos as informações pessoais quando utiliza a Beaver Savings."
@@ -413,7 +414,8 @@
         "accountList": {
           "i1": "O seu nome",
           "i2": "O seu endereço de email",
-          "i3": "Um hash criptográfico da sua palavra-passe"
+          "i3": "Um hash criptográfico da sua palavra-passe",
+          "i4": "A sua moeda e idioma preferidos"
         },
         "accountP2": "A sua palavra-passe não é armazenada em texto simples.",
         "passkeyHeading": "Informações das chaves de acesso",
@@ -599,7 +601,7 @@
         "p3": "A aplicação utiliza apenas cookies e tecnologias semelhantes necessárias para o funcionamento do serviço ou que memorizam escolhas que faz:",
         "list": {
           "i1": "<strong>Cookie de sessão</strong> (<code>better-auth.session_token</code>): mantém a sua sessão iniciada. É criado quando inicia sessão e expira ao fim de 7 dias, a menos que seja renovado enquanto utiliza a aplicação.",
-          "i2": "<strong>Cookie de idioma</strong> (<code>NEXT_LOCALE</code>): memoriza o idioma que utiliza.",
+          "i2": "<strong>Cookie de idioma</strong> (<code>NEXT_LOCALE</code>): memoriza o idioma que escolhe, durante até 1 ano. Se tiver sessão iniciada, o idioma também é guardado na sua conta.",
           "i3": "<strong>Cookie de moeda</strong> (<code>NEXT_CURRENCY</code>): memoriza a moeda que escolhe, durante até 1 ano.",
           "i4": "<strong>Armazenamento local do navegador</strong> (<code>pwa-install-dismissed-at</code>, <code>pwa-was-installed</code>): memoriza se fechou ou instalou a aplicação, para que o pedido de instalação não volte a ser apresentado. Esta informação fica no seu dispositivo.",
           "i5": "<strong>Cookie de desafio da chave de acesso</strong> (<code>better-auth.better-auth-passkey</code>): criado apenas enquanto inicia sessão com uma chave de acesso ou adiciona uma, para associar a resposta do seu dispositivo ao desafio de segurança de utilização única que emitimos. Expira ao fim de 5 minutos."

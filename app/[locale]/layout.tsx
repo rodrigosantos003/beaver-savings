@@ -1,20 +1,24 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 
+import { getSessionCookie } from 'better-auth/cookies';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { LocaleSync } from '@/components/LanguageSwitcher';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { CoachProvider } from '@/components/calculator/Coach';
-import { routing } from '@/i18n/routing';
+import { isLocale, routing } from '@/i18n/routing';
 import { appleStartupImages } from '@/lib/apple-splash';
 import { SITE_URL } from '@/lib/constants';
 import { OG_IMAGE, OG_LOCALES } from '@/lib/seo';
+import { getSession } from '@/server/auth/session';
 
 import '../globals.css';
 
@@ -103,6 +107,10 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   const messages = await getMessages();
 
+  // Skips the session lookup for visitors who are not signed in.
+  const signedIn = !!getSessionCookie(new Headers(await headers()));
+  const preferredLocale = signedIn ? (await getSession())?.user.preferredLocale : undefined;
+
   return (
     <html
       lang={locale}
@@ -111,6 +119,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <CoachProvider>
+            <LocaleSync savedLocale={isLocale(preferredLocale) ? preferredLocale : undefined} />
             <OfflineBanner />
             <Header />
             <PWAInstallPrompt />

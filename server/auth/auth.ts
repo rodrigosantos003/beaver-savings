@@ -99,6 +99,12 @@ function createAuth() {
           input: true,
           defaultValue: 'EUR',
         },
+        // Optional: accounts created before it existed follow the URL/cookie locale until changed.
+        preferredLocale: {
+          type: [...(routing.locales as readonly string[])],
+          required: false,
+          input: true,
+        },
       },
     },
     databaseHooks: {

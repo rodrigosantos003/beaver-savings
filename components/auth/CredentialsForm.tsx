@@ -103,6 +103,7 @@ export function CredentialsForm({
             email,
             password,
             preferredCurrency: currency,
+            preferredLocale: locale,
           })
         : await authClient.signIn.email({ email, password });
 

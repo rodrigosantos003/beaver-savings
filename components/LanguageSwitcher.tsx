@@ -8,14 +8,58 @@ import PT from 'country-flag-icons/react/3x2/PT';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { routing } from '@/i18n/routing';
-
-type Locale = (typeof routing.locales)[number];
+import { type Locale, isLocale, routing } from '@/i18n/routing';
+import { authClient } from '@/lib/auth-client';
 
 const FLAGS: Record<string, FlagComponent> = {
   en: GB,
   pt: PT,
 };
+
+/**
+ * Switches the app language. Signed in, the choice is saved to the account first, so other
+ * devices (and LocaleSync after this navigation) pick it up; signed out, next-intl keeps it in
+ * the NEXT_LOCALE cookie.
+ */
+function useSwitchLocale() {
+  const t = useTranslations('languageSwitcher');
+  const locale = useLocale();
+  const router = useRouter();
+  const { data: session } = authClient.useSession();
+  const [isPending, startTransition] = useTransition();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function switchTo(next: Locale, href: string) {
+    if (next === locale) return;
+    setError(null);
+
+    if (session) {
+      setSaving(true);
+      const { error } = await authClient.updateUser({ preferredLocale: next });
+      setSaving(false);
+      if (error) {
+        setError(t('saveFailed'));
+        return;
+      }
+    }
+
+    startTransition(() => {
+      router.replace(href, { locale: next });
+    });
+  }
+
+  return { locale, switchTo, isPending: isPending || saving, error };
+}
+
+function SaveError({ error }: { error: string | null }) {
+  if (!error) return null;
+  return (
+    <p role="alert" className="mt-2 text-sm text-danger">
+      {error}
+    </p>
+  );
+}
 
 function Flag({ locale, className }: { locale: string; className?: string }) {
   const Component = FLAGS[locale];
@@ -25,10 +69,8 @@ function Flag({ locale, className }: { locale: string; className?: string }) {
 
 export function LanguageSwitcher() {
   const t = useTranslations('languageSwitcher');
-  const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
+  const { locale, switchTo, isPending, error } = useSwitchLocale();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -49,10 +91,7 @@ export function LanguageSwitcher() {
 
   function select(next: Locale) {
     setOpen(false);
-    if (next === locale) return;
-    startTransition(() => {
-      router.replace(pathname, { locale: next });
-    });
+    void switchTo(next, pathname);
   }
 
   return (
@@ -105,39 +144,59 @@ export function LanguageSwitcher() {
           ))}
         </ul>
       )}
+      {error && (
+        <div className="absolute right-0 z-50 mt-2 w-60 rounded-xl border border-stone-200 bg-white px-3 py-2 shadow-lg">
+          <SaveError error={error} />
+        </div>
+      )}
     </div>
   );
 }
 
 export function LanguageSelect({ className }: { className?: string }) {
   const t = useTranslations('languageSwitcher');
-  const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
+  const { locale, switchTo, isPending, error } = useSwitchLocale();
 
   function select(next: string) {
-    if (next === locale) return;
     // Keeps the query, e.g. the open dashboard view.
-    const href = `${pathname}${window.location.search}`;
-    startTransition(() => {
-      router.replace(href, { locale: next as Locale });
-    });
+    if (isLocale(next)) void switchTo(next, `${pathname}${window.location.search}`);
   }
 
   return (
-    <select
-      aria-label={t('label')}
-      value={locale}
-      disabled={isPending}
-      onChange={(event) => select(event.target.value)}
-      className={className}
-    >
-      {routing.locales.map((l) => (
-        <option key={l} value={l}>
-          {t(`locales.${l}`)}
-        </option>
-      ))}
-    </select>
+    <>
+      <select
+        aria-label={t('label')}
+        value={locale}
+        disabled={isPending}
+        onChange={(event) => select(event.target.value)}
+        className={className}
+      >
+        {routing.locales.map((l) => (
+          <option key={l} value={l}>
+            {t(`locales.${l}`)}
+          </option>
+        ))}
+      </select>
+      <SaveError error={error} />
+    </>
   );
+}
+
+/**
+ * Moves a signed-in user to the language saved on their account, e.g. right after sign-in or on
+ * a new device. The saved locale comes from the server render, so it is current after a switch.
+ */
+export function LocaleSync({ savedLocale }: { savedLocale?: Locale }) {
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (savedLocale && savedLocale !== locale) {
+      router.replace(`${pathname}${window.location.search}`, { locale: savedLocale });
+    }
+  }, [savedLocale, locale, pathname, router]);
+
+  return null;
 }

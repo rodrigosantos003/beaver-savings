@@ -26,6 +26,7 @@ export async function exportData(userId: string) {
           email: 1,
           emailVerified: 1,
           preferredCurrency: 1,
+          preferredLocale: 1,
           createdAt: 1,
           updatedAt: 1,
           lastActiveAt: 1,

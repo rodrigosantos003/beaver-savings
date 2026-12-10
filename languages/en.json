@@ -372,6 +372,7 @@
   },
   "languageSwitcher": {
     "label": "Change language",
+    "saveFailed": "Could not save your language. Please try again.",
     "locales": {
       "en": "English",
       "pt": "Português"
@@ -379,7 +380,7 @@
   },
   "PrivacyPolicy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: 7 December 2026",
+    "lastUpdated": "Last updated: 10 December 2026",
     "intro": {
       "p1": "In this Privacy Policy, “Beaver Savings”, “we”, “us” and “our” refer to the personal finance web application developed and operated by <strong>Rodrigo Santos</strong>.",
       "p2": "This Privacy Policy explains how we collect, use, store, and protect personal information when you use Beaver Savings."
@@ -406,7 +407,8 @@
         "accountList": {
           "i1": "Your name",
           "i2": "Your email address",
-          "i3": "A cryptographic hash of your password"
+          "i3": "A cryptographic hash of your password",
+          "i4": "Your preferred currency and language"
         },
         "accountP2": "Your password is not stored in plain text.",
         "passkeyHeading": "Passkey information",
@@ -592,7 +594,7 @@
         "p3": "The application only uses cookies and similar technologies that are needed for the service to work or that remember choices you make:",
         "list": {
           "i1": "<strong>Session cookie</strong> (<code>better-auth.session_token</code>): keeps you signed in. It is set when you sign in and expires after 7 days unless it is renewed while you use the app.",
-          "i2": "<strong>Language cookie</strong> (<code>NEXT_LOCALE</code>): remembers the language you use.",
+          "i2": "<strong>Language cookie</strong> (<code>NEXT_LOCALE</code>): remembers the language you choose, for up to 1 year. If you are signed in, your language is also saved to your account.",
           "i3": "<strong>Currency cookie</strong> (<code>NEXT_CURRENCY</code>): remembers the currency you choose, for up to 1 year.",
           "i4": "<strong>Browser local storage</strong> (<code>pwa-install-dismissed-at</code>, <code>pwa-was-installed</code>): remembers whether you dismissed or installed the app, so the install prompt is not shown again. This information stays on your device.",
           "i5": "<strong>Passkey challenge cookie</strong> (<code>better-auth.better-auth-passkey</code>): set only while you sign in with or add a passkey, to link your device's response to the one-time security challenge we issued. It expires after 5 minutes."

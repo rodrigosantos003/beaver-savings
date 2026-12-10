@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** December 7, 2026
+**Last updated:** December 10, 2026
 
 Beaver Savings ("Beaver Savings", "we", "us", or "our") is a personal finance
 web application developed and operated by **Rodrigo Santos**.
@@ -31,6 +31,7 @@ When you register for an account, we collect:
 - Your name
 - Your email address
 - A cryptographic hash of your password
+- Your preferred currency and language
 
 Your password is not stored in plain text.
 
@@ -442,7 +443,9 @@ the service to work or that remember choices you make:
 - **Session cookie** (`better-auth.session_token`): keeps you signed in. It is
   set when you sign in and expires after 7 days unless it is renewed while you
   use the app.
-- **Language cookie** (`NEXT_LOCALE`): remembers the language you use.
+- **Language cookie** (`NEXT_LOCALE`): remembers the language you choose, for
+  up to 1 year. If you are signed in, your language is also saved to your
+  account.
 - **Currency cookie** (`NEXT_CURRENCY`): remembers the currency you choose, for
   up to 1 year.
 - **Browser local storage** (`pwa-install-dismissed-at`, `pwa-was-installed`):

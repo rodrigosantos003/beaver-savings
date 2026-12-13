@@ -98,6 +98,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     // Next only emits the standard "mobile-web-app-capable"; iOS still needs the Apple-prefixed
     // tag before it uses the apple-touch-startup-image launch screens.
     other: { 'apple-mobile-web-app-capable': 'yes' },
+    // Icons must be declared on the metadata so indexed pages on search engines include them.
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/icon-192x192.png', type: 'image/png', sizes: '192x192' },
+        { url: '/icon-512x512.png', type: 'image/png', sizes: '512x512' },
+      ],
+      apple: [{ url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
+    },
   };
 }
 

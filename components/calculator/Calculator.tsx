@@ -20,7 +20,6 @@ import type { Period } from '@/shared/savings/period';
 import { suggestSavings } from '@/shared/savings/suggestions';
 import type { SavingsInput } from '@/shared/savings/types';
 
-import type { CalculatorHabits } from '../../lib/api/calculator';
 import { usePersistInput } from '../../lib/hooks/usePersistInput';
 import { CalculatorForm } from './CalculatorForm';
 import { useShareCoachInput } from './Coach';
@@ -77,7 +76,6 @@ export type CalculatorProps = {
   userId?: string;
   preferredCurrency?: string | null;
   savedInput?: SavingsInput | null;
-  habits?: CalculatorHabits | null;
   damEntries: DamEntry[] | null;
   currentPeriod: Period;
   /** The stored plan for the current year, if one was simulated. */
@@ -89,7 +87,6 @@ export function Calculator({
   userId,
   preferredCurrency,
   savedInput = null,
-  habits = null,
   damEntries,
   currentPeriod,
   plan = null,
@@ -114,12 +111,8 @@ export function Calculator({
   const suggestions = useMemo(() => {
     if (!loggedIn) return undefined;
     const base = suggestSavings(input);
-    return {
-      ...base,
-      savingsPercent: habits?.medianSavingsPercent ?? base.savingsPercent,
-      savingsAmount: habits?.medianSavingsAmount ?? base.savingsAmount,
-    };
-  }, [loggedIn, input, habits]);
+    return base;
+  }, [loggedIn, input]);
 
   const calculator = (
     <div className="grid min-w-0 grid-cols-1 gap-8">

@@ -36,9 +36,8 @@ export async function getCalculatorPageData() {
     };
   }
 
-  const [latest, habits, damState, plan, planYears] = await Promise.all([
+  const [latest, damState, plan, planYears] = await Promise.all([
     orNull(calculator.getLatest(user.id)),
-    orNull(calculator.getHabits(user.id)),
     orNull(dam.list(user.id)),
     orNull(plans.find(user.id, currentPeriod.year)),
     orNull(plans.listYears(user.id)),
@@ -48,7 +47,6 @@ export async function getCalculatorPageData() {
     user,
     currentPeriod,
     savedInput: latest?.input ?? null,
-    habits,
     damEntries: damState?.entries ?? null,
     plan,
     planYears: planYears?.years ?? null,

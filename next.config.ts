@@ -5,7 +5,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import withSerwistInit from '@serwist/next';
-import { withRedact } from '@tanstack/redact/next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
@@ -43,4 +42,4 @@ const withSerwist = withSerwistInit({
 
 const nextConfig: NextConfig = {};
 
-export default withSerwist(withRedact(withNextIntl(nextConfig)));
+export default withSerwist(withNextIntl(nextConfig));

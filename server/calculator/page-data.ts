@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { logger } from '@/lib/logger';
 import { getSession } from '@/server/auth/session';
 import * as dam from '@/server/dam/dam.service';
 import * as plans from '@/server/plans/plans.service';
@@ -12,7 +13,7 @@ async function orNull<T>(promise: Promise<T>): Promise<T | null> {
   try {
     return await promise;
   } catch (error) {
-    console.error(error);
+    logger.error('calculator.pageData.failed', undefined, error);
     return null;
   }
 }

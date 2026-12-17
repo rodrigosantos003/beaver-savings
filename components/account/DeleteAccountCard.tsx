@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { AccountCardSkeleton, AccountMessageCard } from '@/components/account/AccountCard';
 import { Link } from '@/i18n/navigation';
 import { authClient } from '@/lib/auth-client';
+import { logger } from '@/lib/logger';
 
 export function DeleteAccountCard() {
   const t = useTranslations('deleteAccount');
@@ -35,7 +36,11 @@ export function DeleteAccountCard() {
         return;
       }
     } catch (error) {
-      console.error(error);
+      logger.error(
+        'delete.account.failed',
+        { 'user.id': session?.user.id, 'session.id': session?.session.id },
+        error,
+      );
       setError(t('failedToFetch'));
       return;
     }

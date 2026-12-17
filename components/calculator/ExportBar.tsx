@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { StoredPlan } from '@/lib/api/plans';
 import { authClient } from '@/lib/auth-client';
 import { API_URL } from '@/lib/constants';
+import { logger } from '@/lib/logger';
 import { isIOS, isStandalone } from '@/lib/pwa';
 import { downloadFile, shareFile } from '@/lib/share-file';
 import type { Currency } from '@/shared/currency';
@@ -47,7 +48,7 @@ export function ExportBar({ year, plan, monthNames, currency }: ExportBarProps) 
 
       setStatus('sent');
     } catch (error) {
-      console.error(error);
+      logger.error('savings.email.failed', { 'user.id': session?.user.id }, error);
       setStatus('error');
     }
   }

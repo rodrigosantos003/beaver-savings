@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { logger } from '@/lib/logger';
 import { getDb } from '@/server/db/connection';
 
 import { tooManyRequests } from './errors';
@@ -17,7 +18,7 @@ function buckets() {
     .createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0, name: 'ttl_expiresAt' })
     .catch((error: unknown) => {
       globalForLimits.__rateLimitIndex = undefined;
-      console.error('[rate-limit] could not create TTL index', error);
+      logger.error('rateLimit.index.failed', undefined, error);
     });
   return collection;
 }

@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 
 import 'server-only';
 
+import { logger } from '@/lib/logger';
+import { withSpan } from '@/lib/tracing';
 import { escapeHtml, renderEmailLayout, sendEmail } from '@/server/lib/email';
 import { badGateway, notFound } from '@/server/lib/errors';
 import { withRetry } from '@/server/lib/retry';
@@ -25,33 +27,92 @@ export type SavingsEmailUser = {
 /**
  * Sends the stored plan for the requested year to the signed-in user's own address only, so the
  * endpoint can't be used to mail third parties from our sender.
+ *
+ * Telemetry: the route span ("savings.email") comes from route(); each step below is a child span.
+ * No amounts and no email address go into spans or logs (personal and financial data).
  */
 export async function send(
   user: SavingsEmailUser,
   request: SavingsEmailRequest,
 ): Promise<{ sent: true }> {
-  const plan = await plans.find(user.id, request.year);
+  const plan = await withSpan(
+    'savings.email.load_plan',
+    { 'savings.year': request.year },
+    async (span) => {
+      const found = await plans.find(user.id, request.year);
+      span.setAttribute('savings.plan_found', Boolean(found));
+      return found;
+    },
+  );
+  // Thrown outside the span on purpose: a missing plan is a 404, not a failure of the lookup.
   if (!plan) throw notFound('No plan for this year');
 
-  const month = calculateTypicalMonth(plan.input);
+  const month = await withSpan('savings.email.calculate', {}, () =>
+    calculateTypicalMonth(plan.input),
+  );
+
   const currency =
     request.currency ??
     (isCurrency(user.preferredCurrency) ? user.preferredCurrency : DEFAULT_CURRENCY);
-  const message = {
-    to: user.email,
-    subject: subject(request.locale, plan.year),
-    text: formatSummary(request.locale, currency, month, plan),
-    html: formatHtml(request.locale, currency, user.email, month, plan),
-    // Same key on every try, so a timed-out attempt that did reach Resend is not sent twice.
-    idempotencyKey: `savings-plan/${randomUUID()}`,
-  };
 
+  const message = await withSpan(
+    'savings.email.render',
+    { 'email.locale': request.locale, 'savings.currency': currency },
+    (span) => {
+      const rendered = {
+        to: user.email,
+        subject: subject(request.locale, plan.year),
+        text: formatSummary(request.locale, currency, month, plan),
+        html: formatHtml(request.locale, currency, user.email, month, plan),
+        // Same key on every try, so a timed-out attempt that did reach Resend is not sent twice.
+        idempotencyKey: `savings-plan/${randomUUID()}`,
+      };
+      span.setAttribute('email.html_bytes', Buffer.byteLength(rendered.html));
+      return rendered;
+    },
+  );
+
+  let attempts = 0;
   try {
-    await withRetry((signal) => sendEmail({ ...message, signal }), SEND_RETRY);
+    await withSpan(
+      'savings.email.deliver',
+      {
+        'email.provider': 'resend',
+        'email.idempotency_key': message.idempotencyKey,
+        'retry.max_attempts': SEND_RETRY.attempts,
+        'retry.timeout_ms': SEND_RETRY.timeoutMs,
+      },
+      async (span) => {
+        try {
+          await withRetry(
+            (signal) =>
+              withSpan('email.send.attempt', { 'retry.attempt': ++attempts }, () =>
+                sendEmail({ ...message, signal }),
+              ),
+            SEND_RETRY,
+          );
+        } finally {
+          span.setAttribute('retry.attempts', attempts);
+        }
+      },
+    );
   } catch (error) {
-    console.error('Savings email failed', error);
+    logger.error(
+      'savings.email.failed',
+      { 'email.provider': 'resend', 'retry.attempts': attempts },
+      error,
+    );
     throw badGateway('The email could not be sent right now.');
   }
+
+  if (attempts > 1) {
+    // Delivered, but only after retrying: worth watching before it turns into failures.
+    logger.warn('savings.email.retried', { 'retry.attempts': attempts });
+  }
+  logger.info('savings.email.sent', {
+    'email.locale': request.locale,
+    'retry.attempts': attempts,
+  });
 
   return { sent: true };
 }

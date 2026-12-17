@@ -2,6 +2,8 @@ import { passkeyClient } from '@better-auth/passkey/client';
 import { inferAdditionalFields } from 'better-auth/client/plugins';
 import { createAuthClient } from 'better-auth/react';
 
+import { logger } from './logger';
+
 export const authClient = createAuthClient({
   // No baseURL: in the browser the client calls /api/auth on the origin serving the page.
   fetchOptions: {
@@ -11,7 +13,11 @@ export const authClient = createAuthClient({
 
       if (response.status === 429) {
         const retryAfter = response.headers.get('X-Retry-After');
-        console.log(`Rate limit exceeded. Retry after ${retryAfter} seconds`);
+        logger.warn(
+          'auth.rateLimit.exceeded',
+          undefined,
+          `Rate limit exceeded. Retry after ${retryAfter} seconds`,
+        );
       }
     },
   },

@@ -5,6 +5,7 @@ import 'server-only';
 import { z } from 'zod';
 
 import { type SessionUser, requireUser } from '@/server/auth/session';
+import { recordRouteError, setRouteAttributes, traceRoute } from '@/server/lib/telemetry';
 
 import { HttpError, badRequest, payloadTooLarge } from './errors';
 import { type RateLimit, enforceRateLimit } from './rate-limit';
@@ -38,7 +39,8 @@ export function route<P = Record<string, never>>(
 
 /**
  * Wraps a route handler with a session check (opt out with `auth: false`), rate limiting,
- * error → status mapping and JSON serialisation.
+ * error → status mapping, JSON serialisation and telemetry (one span and one log per request,
+ * named after the route).
  */
 export function route<P>(
   {
@@ -54,24 +56,43 @@ export function route<P>(
   // The overloads tie `auth` to the handler's user type, so this widening is safe.
   const run = handler as Handler<P, SessionUser | null>;
 
-  return async (req: NextRequest, ctx: RouteContext<P>): Promise<Response> => {
-    try {
-      const user = auth ? await requireUser() : null;
+  return (req: NextRequest, ctx: RouteContext<P>): Promise<Response> =>
+    traceRoute(
+      {
+        name,
+        method: req.method,
+        attributes: {
+          'route.auth': auth,
+          'route.rate_limit': rateLimit ? rateLimit.limit : 0,
+        },
+      },
+      async () => {
+        try {
+          const user = auth ? await requireUser() : null;
+          // The internal id only: never the email or name.
+          if (user) setRouteAttributes({ 'user.id': user.id });
 
-      if (rateLimit) {
-        const caller = user?.id ?? clientIp(req);
-        await enforceRateLimit(`${name}:${caller}`, rateLimit);
-      }
+          if (rateLimit) {
+            const caller = user?.id ?? clientIp(req);
+            await enforceRateLimit(`${name}:${caller}`, rateLimit);
+          }
 
-      const result = await run({ req, params: await ctx.params, user });
+          const result = await run({ req, params: await ctx.params, user });
 
-      if (result instanceof Response) return result;
-      if (result === undefined) return new Response(null, { status: 204 });
-      return Response.json(result, { status });
-    } catch (error) {
-      return errorResponse(error);
-    }
-  };
+          if (result instanceof Response) return result;
+          if (result === undefined) return new Response(null, { status: 204 });
+          return Response.json(result, { status });
+        } catch (error) {
+          recordRouteError(name, error, isUnexpected(error));
+          return errorResponse(error);
+        }
+      },
+    );
+}
+
+/** Errors errorResponse() maps to a 500: bugs or failures nobody handled on purpose. */
+function isUnexpected(error: unknown): boolean {
+  return !(error instanceof HttpError) && !(error instanceof z.ZodError);
 }
 
 function clientIp(req: NextRequest): string {
@@ -95,7 +116,6 @@ function errorResponse(error: unknown): Response {
     );
   }
 
-  console.error(error);
   return Response.json({ statusCode: 500, message: 'Internal Server Error' }, { status: 500 });
 }
 

@@ -11,6 +11,7 @@ import {
 } from '@/components/account/AccountCard';
 import { PasskeyIcon } from '@/components/auth/PasskeyIcon';
 import { authClient } from '@/lib/auth-client';
+import { logger } from '@/lib/logger';
 import { isPasskeyCancelled, passkeyErrorCode, usePasskeySupport } from '@/lib/passkey';
 
 const MAX_NAME_LENGTH = 64;
@@ -48,7 +49,11 @@ export function PasskeysCard() {
 
       setName('');
     } catch (error) {
-      console.error(error);
+      logger.error(
+        'passkey.add.failed',
+        { 'user.id': session?.user.id, 'session.id': session?.session.id },
+        error,
+      );
       setError(t('addFailed'));
     } finally {
       setAdding(false);
@@ -63,7 +68,11 @@ export function PasskeysCard() {
       const { error } = await authClient.passkey.deletePasskey({ id });
       if (error) setError(t('removeFailed'));
     } catch (error) {
-      console.error(error);
+      logger.error(
+        'passkey.remove.failed',
+        { 'user.id': session?.user.id, 'session.id': session?.session.id },
+        error,
+      );
       setError(t('removeFailed'));
     } finally {
       setRemovingId(null);

@@ -4,6 +4,7 @@ import { cache } from 'react';
 
 import 'server-only';
 
+import { logger } from '@/lib/logger';
 import { unauthorized } from '@/server/lib/errors';
 
 import { type Auth, getAuth } from './auth';
@@ -20,7 +21,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
     return await getAuth().api.getSession({ headers: requestHeaders });
   } catch (error) {
     unstable_rethrow(error);
-    console.error('[auth] getSession failed', error);
+    logger.error('auth.getSession.failed', undefined, error);
     return null;
   }
 });

@@ -8,6 +8,7 @@ import { PasskeyIcon } from '@/components/auth/PasskeyIcon';
 import { Link, useRouter } from '@/i18n/navigation';
 import { authClient } from '@/lib/auth-client';
 import type { CurrencyOption } from '@/lib/currencies';
+import { logger } from '@/lib/logger';
 import { isPasskeyCancelled, supportsPasskeyAutofill, usePasskeySupport } from '@/lib/passkey';
 import { type Currency, DEFAULT_CURRENCY, isCurrency } from '@/shared/currency';
 
@@ -83,7 +84,7 @@ export function CredentialsForm({
       router.push('/calculator');
       router.refresh();
     } catch (error) {
-      console.error(error);
+      logger.error('passkey.signin.failed', undefined, error);
       setError(t('failedToFetch'));
       setAutofillRun((run) => run + 1);
     } finally {
@@ -126,7 +127,7 @@ export function CredentialsForm({
       router.push('/calculator');
       router.refresh(); // re-render server components (header, etc.) with the new session
     } catch (error) {
-      console.error(error);
+      logger.error('auth.form.failed', undefined, error);
       setError(t('failedToFetch'));
       return;
     } finally {

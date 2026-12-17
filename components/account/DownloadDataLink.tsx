@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 
 import { exportAccountData } from '@/lib/api/account';
 import { authClient } from '@/lib/auth-client';
+import { logger } from '@/lib/logger';
 import { downloadFile, shareFile } from '@/lib/share-file';
 
 export function DownloadDataLink({ className, icon }: { className?: string; icon?: ReactNode }) {
@@ -30,7 +31,11 @@ export function DownloadDataLink({ className, icon }: { className?: string; icon
       if (!(await shareFile(file))) downloadFile(file);
       setStatus('idle');
     } catch (error) {
-      console.error(error);
+      logger.error(
+        'download.data.failed',
+        { 'user.id': session?.user.id, 'session.id': session?.session.id },
+        error,
+      );
       setStatus('failed');
     }
   }

@@ -1,84 +1,54 @@
-import { after } from 'next/server';
+// Logger do BROWSER (componentes "use client"). Mesma forma que o logger do servidor
+// (@/server/lib/logger), mas envia para o Grafana pelo Faro em vez de OpenTelemetry.
+// Os logs ficam ligados à sessão do utilizador e ao trace do pedido em curso.
+import { LogLevel, faro } from '@grafana/faro-web-sdk';
 
-import { trace } from '@opentelemetry/api';
-import { type LogAttributes, SeverityNumber, logs } from '@opentelemetry/api-logs';
-
+type Attrs = Record<string, string | number | boolean | undefined>;
 type Level = 'debug' | 'info' | 'warn' | 'error';
 
-const LEVELS: Record<Level, { order: number; severity: SeverityNumber; text: string }> = {
-  debug: { order: 10, severity: SeverityNumber.DEBUG, text: 'DEBUG' },
-  info: { order: 20, severity: SeverityNumber.INFO, text: 'INFO' },
-  warn: { order: 30, severity: SeverityNumber.WARN, text: 'WARN' },
-  error: { order: 40, severity: SeverityNumber.ERROR, text: 'ERROR' },
+const FARO_LEVEL: Record<Level, LogLevel> = {
+  debug: LogLevel.DEBUG,
+  info: LogLevel.INFO,
+  warn: LogLevel.WARN,
+  error: LogLevel.ERROR,
 };
 
-const minLevel = LEVELS[(process.env.LOG_LEVEL as Level) ?? 'info'] ?? LEVELS.info;
-
-// Chaves que nunca saem da aplicação: são dados pessoais ou financeiros.
-// Compara só o último segmento da chave, para "user.email" ser ocultado
-// mas "email.message_id" não.
+// Igual ao servidor: estas chaves nunca saem do browser.
 const REDACTED_KEYS =
   /^(email|password|token|secret|apikey|api_key|salary|salario|net_salary|income|rendimento|amount|valor|iban|nif)$/i;
 
-function redact(attrs: LogAttributes): LogAttributes {
-  const out: LogAttributes = {};
+/** O Faro só aceita contexto com valores em texto. */
+function toContext(attrs: Attrs): Record<string, string> {
+  const out: Record<string, string> = {};
   for (const [key, value] of Object.entries(attrs)) {
+    if (value === undefined) continue;
     const last = key.split('.').at(-1) ?? key;
-    out[key] = REDACTED_KEYS.test(last) ? '[redacted]' : value;
+    out[key] = REDACTED_KEYS.test(last) ? '[redacted]' : String(value);
   }
   return out;
 }
 
-function emit(level: Level, event: string, attrs: LogAttributes = {}, err?: unknown) {
-  const cfg = LEVELS[level];
-  if (cfg.order < minLevel.order) return;
+function emit(level: Level, event: string, attrs: Attrs = {}, err?: unknown) {
+  const context = toContext(attrs);
 
-  const safe = redact(attrs);
-  if (err instanceof Error) {
-    safe['exception.type'] = err.name;
-    safe['exception.message'] = err.message;
-    safe['exception.stacktrace'] = err.stack ?? '';
+  // Em desenvolvimento, ou se o Faro ainda não arrancou, fica na consola.
+  if (process.env.NODE_ENV !== 'production' || !faro.api) {
+    const write = level === 'error' ? console.error : level === 'warn' ? console.warn : console.log;
+    write(`[${level}] ${event}`, context, err ?? '');
   }
+  if (!faro.api) return;
 
-  // 1) Para o Grafana Cloud (Loki) via OTLP. O SDK junta sozinho o trace_id e o
-  //    span_id do span ativo, por isso cada log liga-se ao trace correspondente.
-  logs.getLogger('beaver-savings').emit({
-    severityNumber: cfg.severity,
-    severityText: cfg.text,
-    body: event,
-    attributes: safe,
-  });
-
-  // 2) Para os runtime logs da Vercel, em JSON de uma linha.
-  const spanCtx = trace.getActiveSpan()?.spanContext();
-  const line = JSON.stringify({
-    time: new Date().toISOString(),
-    level,
-    event,
-    trace_id: spanCtx?.traceId,
-    span_id: spanCtx?.spanId,
-    ...safe,
-  });
-  if (level === 'error') console.error(line);
-  else if (level === 'warn') console.warn(line);
-  else console.log(line);
+  if (err instanceof Error) {
+    // Erros vão como exceções: o Grafana agrupa-os e mostra o stack trace.
+    faro.api.pushError(err, { context: { ...context, event } });
+  } else {
+    faro.api.pushLog([event], { level: FARO_LEVEL[level], context });
+  }
 }
 
 export const logger = {
-  debug: (event: string, attrs?: LogAttributes) => emit('debug', event, attrs),
-  info: (event: string, attrs?: LogAttributes) => emit('info', event, attrs),
-  warn: (event: string, attrs?: LogAttributes, err?: unknown) => emit('warn', event, attrs, err),
-  error: (event: string, attrs?: LogAttributes, err?: unknown) => emit('error', event, attrs, err),
+  debug: (event: string, attrs?: Attrs) => emit('debug', event, attrs),
+  info: (event: string, attrs?: Attrs) => emit('info', event, attrs),
+  warn: (event: string, attrs?: Attrs, err?: unknown) => emit('warn', event, attrs, err),
+  error: (event: string, attrs?: Attrs, err?: unknown) => emit('error', event, attrs, err),
 };
-
-/**
- * Chama no início de cada route handler ou server action que registe logs.
- * Na Vercel a função pode ser congelada logo depois da resposta; `after` garante
- * que os logs em memória são enviados antes disso, sem atrasar a resposta.
- */
-export function flushLogsAfterResponse() {
-  after(async () => {
-    const provider = logs.getLoggerProvider() as { forceFlush?: () => Promise<void> };
-    await provider.forceFlush?.();
-  });
-}

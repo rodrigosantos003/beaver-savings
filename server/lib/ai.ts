@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { logger } from '@/lib/logger';
+
 /**
  * Scaleway Generative APIs client (OpenAI-compatible chat completions, hosted in Paris).
  * Uses the built-in fetch, so no SDK is needed.
@@ -93,18 +95,17 @@ export async function generateTextResponse(input: string, systemInstruction: str
     const content = choice?.message?.content;
     if (!content?.trim()) {
       // Reasoning models can spend the whole token budget "thinking" and return no content.
-      console.error('AI returned no content', {
+      logger.error('ai.content.empty', {
         model: completion.model,
-        finishReason: choice?.finish_reason,
-        hasReasoning: Boolean(choice?.message?.reasoning),
+        'has.reasoning': Boolean(choice?.message?.reasoning),
       });
     }
     return content ?? undefined;
   } catch (error) {
     if (isAiApiError(error)) {
-      console.error('AI API error', { status: error.status, message: error.message });
+      logger.error('ai.api.error', { status: error.status, message: error.message }, error);
     } else {
-      console.error('Non-API error (network, timeout, etc.)', error);
+      logger.error('ai.network.error', undefined, error);
     }
     throw error;
   }

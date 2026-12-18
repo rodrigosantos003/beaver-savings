@@ -886,5 +886,33 @@
     "description": "The page you're looking for doesn't exist or has been moved. Head back home or jump into the calculator.",
     "backHome": "Back to home",
     "openCalculator": "Open the calculator"
+  },
+  "health": {
+    "title": "Service status",
+    "description": "Check whether Beaver Savings is working normally.",
+    "status": {
+      "checking": "Checking…",
+      "ok": "All systems operational",
+      "degraded": "Degraded performance",
+      "down": "Service unavailable"
+    },
+    "level": {
+      "ok": "Operational",
+      "degraded": "Degraded",
+      "down": "Unavailable"
+    },
+    "components": {
+      "api": "Server",
+      "database": "Database",
+      "auth": "Authentication",
+      "email": "Email delivery"
+    },
+    "latency": "Response time: {ms} ms",
+    "lastChecked": "Last checked: {time}",
+    "autoRefresh": "Refreshes automatically every {seconds} seconds.",
+    "version": "Version {version}",
+    "refresh": "Check again",
+    "checking": "Checking…",
+    "backHome": "Back to home"
   }
 }

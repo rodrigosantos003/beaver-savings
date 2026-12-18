@@ -897,5 +897,33 @@
     "description": "A página que procuras não existe ou foi removida. Volta à página inicial ou abre a calculadora.",
     "backHome": "Voltar ao início",
     "openCalculator": "Abrir calculadora"
+  },
+  "health": {
+    "title": "Estado do serviço",
+    "description": "Verifica se o Beaver Savings está a funcionar normalmente.",
+    "status": {
+      "checking": "A verificar…",
+      "ok": "Tudo operacional",
+      "degraded": "Desempenho degradado",
+      "down": "Serviço indisponível"
+    },
+    "level": {
+      "ok": "Operacional",
+      "degraded": "Degradado",
+      "down": "Indisponível"
+    },
+    "components": {
+      "api": "Servidor",
+      "database": "Base de dados",
+      "auth": "Autenticação",
+      "email": "Envio de emails"
+    },
+    "latency": "Tempo de resposta: {ms} ms",
+    "lastChecked": "Última verificação: {time}",
+    "autoRefresh": "Atualiza automaticamente a cada {seconds} segundos.",
+    "version": "Versão {version}",
+    "refresh": "Verificar novamente",
+    "checking": "A verificar…",
+    "backHome": "Voltar ao início"
   }
 }

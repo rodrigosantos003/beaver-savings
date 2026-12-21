@@ -1,23 +1,16 @@
-import { registerOTel } from '@vercel/otel';
+import { type Configuration, registerOTel } from '@vercel/otel';
 
 export async function register() {
-  registerOTel({ serviceName: process.env.OTEL_SERVICE_NAME });
+  const config: Configuration = {
+    serviceName: process.env.OTEL_SERVICE_NAME ?? 'beaver-savings',
+  };
 
-  // Logs: só no runtime Node.js, não no Edge.
-  if (process.env.NEXT_RUNTIME !== 'nodejs') return;
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    const { BatchLogRecordProcessor } = await import('@opentelemetry/sdk-logs');
+    const { OTLPLogExporter } = await import('@opentelemetry/exporter-logs-otlp-http');
 
-  const { logs } = await import('@opentelemetry/api-logs');
-  const { LoggerProvider, BatchLogRecordProcessor } = await import('@opentelemetry/sdk-logs');
-  const { OTLPLogExporter } = await import('@opentelemetry/exporter-logs-otlp-http');
-  const { resourceFromAttributes } = await import('@opentelemetry/resources');
+    config.logRecordProcessors = [new BatchLogRecordProcessor({ exporter: new OTLPLogExporter() })];
+  }
 
-  const provider = new LoggerProvider({
-    resource: resourceFromAttributes({
-      'service.name': 'beaver-savings',
-      'deployment.environment': process.env.VERCEL_ENV ?? 'development',
-    }),
-    processors: [new BatchLogRecordProcessor({ exporter: new OTLPLogExporter() })],
-  });
-
-  logs.setGlobalLoggerProvider(provider);
+  registerOTel(config);
 }

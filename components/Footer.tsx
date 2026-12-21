@@ -34,6 +34,9 @@ export async function Footer() {
             <Link href="/terms-and-conditions" className={linkClass} prefetch={false}>
               {t('Terms.title')}
             </Link>
+            <Link href="/health" className={linkClass} prefetch={false}>
+              {t('health.title')}
+            </Link>
           </nav>
           <p className="text-sm text-stone-500">
             © {new Date().getFullYear()} Beaver Savings. {t('footer.tagline')}

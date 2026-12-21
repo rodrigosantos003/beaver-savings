@@ -25,10 +25,10 @@ Check EU and GDPR rules before confirming any change that touches personal data 
 - cross-border data transfers
 
 If a change processes personal data differently, update all Privacy Policy files together:
-- PRIVACY_POLICY.md, app/[locale]/privacy-policy/page.tsx, languages/en.json and languages/pt.json
+- docs/legal/PRIVACY_POLICY.md, app/[locale]/privacy-policy/page.tsx, languages/en.json and languages/pt.json
 
 If a change affects user obligations, features, pricing, account lifecycle or other service terms, update all Terms and Conditions files together:
-- TERMS_AND_CONDITIONS.md, app/[locale]/terms-and-conditions/page.tsx, languages/en.json and languages/pt.json
+- docs/legal/TERMS_AND_CONDITIONS.md, app/[locale]/terms-and-conditions/page.tsx, languages/en.json and languages/pt.json
 
 ## Git
 

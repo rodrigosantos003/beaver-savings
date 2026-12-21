@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 
 import { type HealthLevel, type HealthResult, getHealth } from '@/lib/api/health';
 
-const REFRESH_INTERVAL_MS = 30_000;
+const REFRESH_INTERVAL_MS = 300_000;
 
 const ctaClass =
   'inline-flex items-center justify-center rounded-full bg-secondary font-semibold text-white transition-colors hover:bg-secondary-hover disabled:cursor-not-allowed disabled:opacity-60';
@@ -62,6 +62,15 @@ export function HealthPanel() {
   const level = result?.status;
   const headline = level ? t(`status.${level}`) : t('status.checking');
 
+  const SLOW_MS = 300;
+  const VERY_SLOW_MS = 1000;
+
+  function latencyLevel(ms: number): HealthLevel {
+    if (ms > VERY_SLOW_MS) return 'down';
+    if (ms > SLOW_MS) return 'degraded';
+    return 'ok';
+  }
+
   return (
     <div className="mx-auto mt-10 w-full max-w-xl text-left">
       <div
@@ -89,21 +98,26 @@ export function HealthPanel() {
 
         {/* Componentes */}
         <ul className="mt-6 divide-y divide-stone-100 border-t border-stone-100">
-          <ComponentRow
-            name={t('components.api')}
-            level={level}
-            detail={result ? t('latency', { ms: result.latencyMs }) : undefined}
-            label={(l) => t(`level.${l}`)}
-          />
+          {!result && <ComponentRow name={t('components.api')} label={(l) => t(`level.${l}`)} />}
           {result?.checks.map((c) => (
             <ComponentRow
               key={c.name}
               name={t.has(`components.${c.name}`) ? t(`components.${c.name}`) : c.name}
               level={c.status}
-              detail={c.latencyMs !== undefined ? t('latency', { ms: c.latencyMs }) : undefined}
+              detail={c.latencyMs ? t('latency', { ms: c.latencyMs }) : undefined}
               label={(l) => t(`level.${l}`)}
             />
           ))}
+          {result?.latencyMs !== undefined && (
+            <li className="flex items-center justify-between gap-4 py-3">
+              <p className="font-medium text-stone-800">{t('responseTime')}</p>
+              <span
+                className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tabular-nums ring-1 ring-inset ${levelStyles[latencyLevel(result.latencyMs)].badge}`}
+              >
+                {t('latency', { ms: result.latencyMs })}
+              </span>
+            </li>
+          )}
         </ul>
 
         {/* Rodapé */}
@@ -120,7 +134,7 @@ export function HealthPanel() {
                 })}
               </p>
             )}
-            <p>{t('autoRefresh', { seconds: REFRESH_INTERVAL_MS / 1000 })}</p>
+            <p>{t('autoRefresh', { minutes: REFRESH_INTERVAL_MS / 60_000 })}</p>
             {result?.version && <p>{t('version', { version: result.version })}</p>}
           </div>
           <button

@@ -11,7 +11,7 @@ export interface HealthCheck {
 export interface HealthResult {
   status: HealthLevel;
   /** Tempo de resposta medido no browser, em ms. */
-  latencyMs: number;
+  latencyMs?: number;
   checks: HealthCheck[];
   version?: string;
 }
@@ -31,7 +31,7 @@ export async function getHealth(): Promise<HealthResult> {
     return parseHealth(body, Math.round(performance.now() - start));
   } catch {
     // Erro de rede, timeout ou resposta não-2xx (ex.: 503): o servidor está indisponível.
-    return { status: 'down', latencyMs: Math.round(performance.now() - start), checks: [] };
+    return { status: 'down', checks: [{ name: 'server', status: 'down' }] };
   }
 }
 

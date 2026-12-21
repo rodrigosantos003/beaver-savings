@@ -914,13 +914,12 @@
     },
     "components": {
       "api": "Servidor",
-      "database": "Base de dados",
-      "auth": "Autenticação",
-      "email": "Envio de emails"
+      "database": "Base de dados"
     },
-    "latency": "Tempo de resposta: {ms} ms",
+    "responseTime": "Tempo de resposta",
+    "latency": "{ms} ms",
     "lastChecked": "Última verificação: {time}",
-    "autoRefresh": "Atualiza automaticamente a cada {seconds} segundos.",
+    "autoRefresh": "Atualiza automaticamente a cada {minutes} minutos.",
     "version": "Versão {version}",
     "refresh": "Verificar novamente",
     "checking": "A verificar…",

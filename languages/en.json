@@ -903,13 +903,12 @@
     },
     "components": {
       "api": "Server",
-      "database": "Database",
-      "auth": "Authentication",
-      "email": "Email delivery"
+      "database": "Database"
     },
-    "latency": "Response time: {ms} ms",
+    "responseTime": "Response time",
+    "latency": "{ms} ms",
     "lastChecked": "Last checked: {time}",
-    "autoRefresh": "Refreshes automatically every {seconds} seconds.",
+    "autoRefresh": "Refreshes automatically every {minutes} minutes.",
     "version": "Version {version}",
     "refresh": "Check again",
     "checking": "Checking…",

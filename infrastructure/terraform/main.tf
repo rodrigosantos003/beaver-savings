@@ -12,11 +12,17 @@ terraform {
       source  = "mongodb/mongodbatlas"
       version = "~> 2.2"
     }
+
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.0"
+    }
   }
 }
 
 provider "vercel" {}
 provider "mongodbatlas" {}
+provider "cloudflare" {}  
 
 
 # The whole app (pages + API route handlers) is one Next.js project at the repository root.
@@ -52,4 +58,33 @@ resource "mongodbatlas_advanced_cluster" "beaver_savings" {
       ]
     }
   ]
+}
+
+variable "cloudflare_zone_id" {
+  type        = string
+  description = "Zone ID do domínio raiz na Cloudflare"
+}
+
+variable "app_domain" {
+  type        = string
+  description = "Subdomínio completo da app, ex.: app.exemplo.com"
+}
+
+resource "vercel_project_domain" "app" {
+  project_id = vercel_project.web.id
+  domain     = var.app_domain
+}
+
+data "vercel_domain_config" "app" {
+  project_id_or_name = vercel_project.web.id
+  domain             = vercel_project_domain.app.domain
+}
+
+resource "cloudflare_dns_record" "app" {
+  zone_id = var.cloudflare_zone_id
+  name    = var.app_domain
+  type    = "CNAME"
+  content = trimsuffix(data.vercel_domain_config.app.recommended_cname, ".")
+  ttl     = 1 # automático
+  proxied = false
 }

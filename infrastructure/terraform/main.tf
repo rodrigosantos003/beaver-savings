@@ -22,7 +22,7 @@ terraform {
 
 provider "vercel" {}
 provider "mongodbatlas" {}
-provider "cloudflare" {}  
+provider "cloudflare" {}
 
 
 # The whole app (pages + API route handlers) is one Next.js project at the repository root.

@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "terraform:init": "cd ./infrastructure/terraform && terraform init",
     "terraform:plan": "cd ./infrastructure/terraform && terraform plan",
-    "terraform:apply": "cd ./infrastructure/terraform && terraform apply"
+    "terraform:apply": "cd ./infrastructure/terraform && terraform apply",
+    "terraform:format": "cd ./infrastructure/terraform && terraform fmt"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.30",

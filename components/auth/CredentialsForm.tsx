@@ -15,6 +15,9 @@ import { type Currency, DEFAULT_CURRENCY, isCurrency } from '@/shared/currency';
 const fieldClass =
   'mt-1 w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-base text-stone-900 outline-none focus:border-beaver-400 focus:ring-2 focus:ring-beaver-100';
 
+// Accounts created before this date may still have a scrypt hash and must reset their password
+const PASSWORD_RESET_CUTOFF = new Date('2026-12-30T12:00:00Z');
+
 type CredentialsFormProps = {
   mode: 'login' | 'signup';
   compact?: boolean;
@@ -137,6 +140,25 @@ export function CredentialsForm({
 
   return (
     <form className={compact ? 'grid gap-3' : 'grid gap-4'} onSubmit={onSubmit}>
+      {!isSignup ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <p className="font-semibold">{t('passwordResetNoticeTitle')}</p>
+          <p className="mt-1">
+            {t.rich('passwordResetNotice', {
+              date: PASSWORD_RESET_CUTOFF,
+              link: (chunks) => (
+                <Link
+                  href="/forgot-password"
+                  className="font-medium underline underline-offset-2 hover:text-amber-950"
+                  prefetch={false}
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+        </div>
+      ) : null}
       {isSignup ? (
         <label className="block text-sm font-medium text-stone-700">
           {t('name')}

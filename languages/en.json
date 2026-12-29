@@ -181,7 +181,9 @@
     "preferredCurrency": "Preferred currency",
     "or": "or",
     "passkeyLogin": "Sign in with a passkey",
-    "passkeyLoginFailed": "Could not sign in with that passkey. Try again or use your email and password."
+    "passkeyLoginFailed": "Could not sign in with that passkey. Try again or use your email and password.",
+    "passwordResetNoticeTitle": "We've upgraded account security",
+    "passwordResetNotice": "If you created your account before {date, date, long}, <link>reset your password</link> to sign in again."
   },
   "calculator": {
     "back": "Home",

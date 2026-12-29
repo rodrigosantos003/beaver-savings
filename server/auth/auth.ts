@@ -15,6 +15,7 @@ import { CURRENCIES } from '@/shared/currency';
 
 import { buildResetPasswordEmail } from './emails/recover.email';
 import { buildVerificationEmail } from './emails/verify.email';
+import { hashPassword, verifyPassword } from './password';
 
 type Locale = (typeof routing.locales)[number];
 const defaultLocale: Locale = 'en';
@@ -120,6 +121,11 @@ function createAuth() {
     emailAndPassword: {
       enabled: true,
       revokeSessionsOnPasswordReset: true,
+      minPasswordLength: 12,
+      password: {
+        hash: hashPassword,
+        verify: verifyPassword,
+      },
       sendResetPassword: ({ user, token }, request) => {
         const { subject, text, html } = buildResetPasswordEmail(resolveLocale(request), {
           url: `${APP_URL}/reset-password?token=${token}`,

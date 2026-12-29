@@ -181,7 +181,9 @@
     "preferredCurrency": "Moeda preferencial",
     "or": "ou",
     "passkeyLogin": "Iniciar sessão com chave de acesso",
-    "passkeyLoginFailed": "Não foi possível iniciar sessão com essa chave de acesso. Tenta novamente ou usa o teu e-mail e palavra-passe."
+    "passkeyLoginFailed": "Não foi possível iniciar sessão com essa chave de acesso. Tenta novamente ou usa o teu e-mail e palavra-passe.",
+    "passwordResetNoticeTitle": "Atualizámos a segurança das contas",
+    "passwordResetNotice": "Se criaste a tua conta antes de {date, date, long}, <link>repõe a tua password</link> para voltares a entrar."
   },
   "calculator": {
     "metaTitle": "Calculadora — Beaver Savings",

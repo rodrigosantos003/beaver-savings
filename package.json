@@ -35,7 +35,7 @@
     "better-auth": "^1.7.30",
     "country-flag-icons": "^1.6.20",
     "glob": "^15.0.5",
-    "minimatch": "^11.0.13",
+    "minimatch": "^11.0.25",
     "mongoose": "^9.13.6",
     "next": "^16.5.2",
     "next-intl": "^4.17.3",
